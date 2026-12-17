@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title data-i18n="powercalc.pageTitle">PowerCalc — Calculadora de Potência | João Figueiró</title>
     <link rel="icon" href="/images/favicon.webp" type="image/webp">
-    <meta name="description" content="Calculadora multiuso de potência elétrica: dimensione fontes para PC, converta VA para Watts em nobreaks e calcule a potência de fontes de alimentação.">
+    <meta name="description" content="Suíte completa de calculadoras e conversores para energia elétrica (fontes de PC, nobreaks, autonomia, baterias e consumo), câmeras e videomonitoramento (HDs e cartões microSD), eletrônica (resistores, Lei de Ohm, trilhas PCB, LED, Zener, queda de tensão, filtros, Amp-Op, NE555 e indutores) e conversores (dB, frequência, RMS, ADC e RTD).">
 
     <script>
         (function() {
@@ -28,11 +28,11 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
-    <link rel="stylesheet" href="/style.css?v=2">
+    <link rel="stylesheet" href="/style.css">
 
     <style>
         .calc-hero {
-            padding: 1.5rem 0 2rem;
+            padding: 1.5rem 0 1.5rem;
             text-align: center;
         }
         .calc-tagline {
@@ -55,52 +55,87 @@
             font-size: 1.05rem;
             color: var(--bs-secondary-color);
             line-height: 1.65;
-            max-width: 740px;
-            margin: 0 auto 1.75rem;
+            max-width: 760px;
+            margin: 0 auto 1.65rem;
+        }
+        .calc-cats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.65rem;
+            margin-bottom: 0.9rem;
+        }
+        .calc-cat-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.65rem 1.35rem;
+            border-radius: 2rem;
+            border: 1px solid var(--bs-border-color);
+            background-color: rgba(128, 128, 128, 0.05);
+            color: var(--bs-body-color);
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .calc-cat-btn:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+        .calc-cat-btn.active {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #ffffff;
+            box-shadow: 0 6px 18px rgba(79, 70, 229, 0.25);
         }
         .calc-tabs {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 0.65rem;
+            gap: 0.5rem;
             margin-bottom: 1.25rem;
         }
         .calc-tab-btn {
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
-            padding: 0.65rem 1.25rem;
-            border-radius: 2rem;
+            gap: 0.45rem;
+            padding: 0.48rem 1rem;
+            border-radius: 1.5rem;
             border: 1px solid var(--bs-border-color);
-            background-color: rgba(128, 128, 128, 0.05);
-            color: var(--bs-body-color);
+            background-color: transparent;
+            color: var(--bs-secondary-color);
             font-weight: 600;
-            font-size: 0.92rem;
+            font-size: 0.86rem;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.18s ease;
         }
         .calc-tab-btn:hover {
             border-color: var(--accent-color);
             color: var(--accent-color);
         }
         .calc-tab-btn.active {
-            background-color: var(--accent-color);
             border-color: var(--accent-color);
-            color: #ffffff;
-            box-shadow: 0 6px 18px rgba(79, 70, 229, 0.25);
+            background-color: rgba(79, 70, 229, 0.12);
+            color: var(--accent-color);
         }
         .calc-panel {
-            background-color: rgba(128, 128, 128, 0.04);
+            padding: 1.5rem;
+        }
+        .calc-subcard {
+            background-color: rgba(128, 128, 128, 0.03);
             border: 1px solid var(--bs-border-color);
-            border-radius: 1rem;
-            padding: 1.75rem;
+            border-radius: 0.9rem;
+            padding: 1.35rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
         }
         .calc-result-card {
             background-color: rgba(79, 70, 229, 0.06);
             border: 1px solid rgba(79, 70, 229, 0.25);
             border-radius: 0.9rem;
-            padding: 1.5rem;
-            height: 100%;
+            padding: 1.4rem;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -110,7 +145,7 @@
             border-color: rgba(99, 102, 241, 0.35);
         }
         .calc-result-primary {
-            font-size: clamp(2.1rem, 4vw, 2.8rem);
+            font-size: clamp(2rem, 4vw, 2.6rem);
             font-weight: 800;
             color: var(--accent-color);
             line-height: 1.1;
@@ -119,9 +154,10 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 0.55rem 0;
+            padding: 0.52rem 0;
             border-bottom: 1px dashed var(--bs-border-color);
             font-size: 0.92rem;
+            gap: 0.75rem;
         }
         .calc-metric-row:last-child {
             border-bottom: none;
@@ -195,6 +231,13 @@
         .help-info-box li {
             margin-bottom: 0.2rem;
         }
+        .resistor-preview-wrap {
+            background-color: rgba(128, 128, 128, 0.05);
+            border: 1px solid var(--bs-border-color);
+            border-radius: 0.75rem;
+            padding: 1rem;
+            text-align: center;
+        }
     </style>
 </head>
 <body class="d-flex flex-column min-vh-100">
@@ -210,10 +253,12 @@
                     <a class="nav-link active" href="/projects" data-i18n="nav.projects">Projetos</a>
                     <a class="nav-link" href="/ultimatelab" data-i18n="nav.lab">Laboratório</a>
                     <a class="nav-link" href="/aboutme" data-i18n="nav.about">Sobre</a>
+                    <a class="nav-link" href="/#contact" data-i18n="nav.contact">Contato</a>
                 </div>
 
-                <div class="nav-controls">
-                    <div class="lang-switch" role="group" aria-label="Selecionar idioma">
+                <div class="nav-actions">
+                    <!-- Language switcher (PT / EN) -->
+                    <div class="lang-switcher" role="group" aria-label="Seleção de idioma">
                         <button type="button" class="lang-btn active" data-lang="pt" aria-pressed="true">BR</button>
                         <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
                     </div>
@@ -229,38 +274,170 @@
         </div>
     </nav>
 
-    <main class="container flex-grow-1 py-4 py-md-5 mt-2" style="max-width: 1000px;">
+    <main class="container flex-grow-1 py-4 mt-3" style="max-width: 1140px;">
         <div class="mb-3">
             <a href="/projects" class="btn btn-sm btn-outline-secondary">
                 <i class="fas fa-arrow-left me-1" aria-hidden="true"></i> <span data-i18n="common.backToProjects">Voltar para Projetos</span>
             </a>
         </div>
 
-        <section class="calc-hero">
-            <span class="calc-tagline" data-i18n="powercalc.tagline">Ferramenta Utilitária</span>
-            <h1 class="calc-headline">PowerCalc</h1>
-            <p class="calc-lead" data-i18n="powercalc.lead">
-                Calculadora elétrica multiuso para dimensionar fontes de PC, estimar a potência real em Watts de nobreaks e calcular a potência de fontes de alimentação a partir de tensão e corrente.
+        <section class="mb-4">
+            <h1 class="h2 mb-2" style="font-weight: 800; letter-spacing: -1px;">PowerCalc</h1>
+            <p class="text-secondary fs-6 mb-4" style="max-width: 820px;" data-i18n="powercalc.lead">
+                Suíte completa de calculadoras e conversores para energia elétrica (fontes de PC, nobreaks, autonomia, baterias e consumo), câmeras e videomonitoramento (HDs e cartões microSD), eletrônica (resistores, Lei de Ohm, trilhas PCB, LED, Zener, queda de tensão, RC, térmica, filtros, Amp-Op, NE555 e indutores) e grandezas (dB, frequência, RMS, ADC e RTD).
             </p>
 
-            <div class="calc-tabs" role="tablist" aria-label="Modos da calculadora">
+            <div class="status-global-banner flex-column align-items-stretch gap-3 mb-4">
+                <!-- Level 1: Categories -->
+                <div class="calc-cats mb-0" role="tablist" aria-label="Categorias">
+                <button type="button" class="calc-cat-btn active" data-calc-cat="energy" role="tab" aria-selected="true">
+                    <i class="fas fa-bolt" aria-hidden="true"></i>
+                    <span data-i18n="powercalc.catEnergy">Energia &amp; Fontes</span>
+                </button>
+                <button type="button" class="calc-cat-btn" data-calc-cat="cctv" role="tab" aria-selected="false">
+                    <i class="fas fa-video" aria-hidden="true"></i>
+                    <span data-i18n="powercalc.catCctv">Câmeras e Videomonitoramento</span>
+                </button>
+                <button type="button" class="calc-cat-btn" data-calc-cat="electronics" role="tab" aria-selected="false">
+                    <i class="fas fa-microchip" aria-hidden="true"></i>
+                    <span data-i18n="powercalc.catElectronics">Eletrônica</span>
+                </button>
+                <button type="button" class="calc-cat-btn" data-calc-cat="converters" role="tab" aria-selected="false">
+                    <i class="fas fa-right-left" aria-hidden="true"></i>
+                    <span data-i18n="powercalc.catConverters">Conversores</span>
+                </button>
+            </div>
+
+            <!-- Level 2: Sub-tabs Energy -->
+            <div class="calc-tabs pt-3 border-top mb-0" style="border-color: rgba(128, 128, 128, 0.15) !important;" data-subtabs-for="energy" role="tablist">
                 <button type="button" class="calc-tab-btn active" data-calc-tab="psu" role="tab" aria-selected="true">
                     <i class="fas fa-computer" aria-hidden="true"></i>
                     <span data-i18n="powercalc.tabPsu">Fonte para PC</span>
                 </button>
                 <button type="button" class="calc-tab-btn" data-calc-tab="ups" role="tab" aria-selected="false">
                     <i class="fas fa-battery-three-quarters" aria-hidden="true"></i>
-                    <span data-i18n="powercalc.tabUps">Nobreak</span>
+                    <span data-i18n="powercalc.tabUps">Nobreak &amp; Baterias</span>
                 </button>
                 <button type="button" class="calc-tab-btn" data-calc-tab="charger" role="tab" aria-selected="false">
                     <i class="fas fa-plug" aria-hidden="true"></i>
                     <span data-i18n="powercalc.tabCharger">Fontes de Alimentação</span>
                 </button>
+                <button type="button" class="calc-tab-btn" data-calc-tab="consumption" role="tab" aria-selected="false">
+                    <i class="fas fa-file-invoice-dollar" aria-hidden="true"></i>
+                    <span data-i18n="powercalc.tabConsumption">Consumo &amp; Custo</span>
+                </button>
+            </div>
+
+            <!-- Level 2: Sub-tabs Cameras & Video Surveillance -->
+            <div class="calc-tabs pt-3 border-top mb-0 d-none" style="border-color: rgba(128, 128, 128, 0.15) !important;" data-subtabs-for="cctv" role="tablist">
+                <button type="button" class="calc-tab-btn active" data-calc-tab="hdd" role="tab" aria-selected="true">
+                    <i class="fas fa-hard-drive" aria-hidden="true"></i>
+                    <span data-i18n="powercalc.tabHdd">HD (DVR/NVR)</span>
+                </button>
+                <button type="button" class="calc-tab-btn" data-calc-tab="sd" role="tab" aria-selected="false">
+                    <i class="fas fa-sd-card" aria-hidden="true"></i>
+                    <span data-i18n="powercalc.tabSd">Cartão microSD (Câmera IP)</span>
+                </button>
+            </div>
+
+            <!-- Level 2: Sub-tabs Electronics -->
+            <div class="calc-tabs pt-3 border-top mb-0 d-none" style="border-color: rgba(128, 128, 128, 0.15) !important;" data-subtabs-for="electronics" role="tablist">
+                <button type="button" class="calc-tab-btn active" data-calc-tab="resistor" role="tab" aria-selected="true">
+                    <i class="fas fa-palette" aria-hidden="true"></i>
+                    <span data-i18n="powercalc.tabResistor">Resistores (Cores &amp; SMD)</span>
+                </button>
+                <button type="button" class="calc-tab-btn" data-calc-tab="ohm" role="tab" aria-selected="false">
+                    <i class="fas fa-bolt-lightning" aria-hidden="true"></i>
+                    <span data-i18n="powercalc.tabOhm">Lei de Ohm</span>
+                </button>
+                <button type="button" class="calc-tab-btn" data-calc-tab="capacitor" role="tab" aria-selected="false">
+                    <i class="fas fa-charging-station" aria-hidden="true"></i>
+                    <span data-i18n="powercalc.tabCapacitor">Capacitores</span>
+                </button>
+                <button type="button" class="calc-tab-btn" data-calc-tab="resnetwork" role="tab" aria-selected="false">
+                    <i class="fas fa-diagram-project" aria-hidden="true"></i>
+                    <span data-i18n="powercalc.tabResNetwork">Resistores Série/Paralelo</span>
+                </button>
+                <button type="button" class="calc-tab-btn" data-calc-tab="capnetwork" role="tab" aria-selected="false">
+                    <i class="fas fa-layer-group" aria-hidden="true"></i>
+                    <span data-i18n="powercalc.tabCapNetwork">Capacitores Série/Paralelo</span>
+                </button>
+                <button type="button" class="calc-tab-btn" data-calc-tab="pcb" role="tab" aria-selected="false">
+                    <i class="fas fa-road" aria-hidden="true"></i>
+                    <span data-i18n="powercalc.tabPcb">Trilhas PCB</span>
+                </button>
+                <button type="button" class="calc-tab-btn" data-calc-tab="vdiv" role="tab" aria-selected="false">
+                    <i class="fas fa-divide" aria-hidden="true"></i>
+                    <span data-i18n="powercalc.tabVdiv">Divisor de Tensão</span>
+                </button>
+                <button type="button" class="calc-tab-btn" data-calc-tab="led" role="tab" aria-selected="false">
+                    <i class="fas fa-lightbulb" aria-hidden="true"></i>
+                    <span data-i18n="powercalc.tabLed">Resistor para LED</span>
+                </button>
+                <button type="button" class="calc-tab-btn" data-calc-tab="zener" role="tab" aria-selected="false">
+                    <i class="fas fa-shield-halved" aria-hidden="true"></i>
+                    <span data-i18n="powercalc.tabZener">Diodo Zener</span>
+                </button>
+                <button type="button" class="calc-tab-btn" data-calc-tab="rc" role="tab" aria-selected="false">
+                    <i class="fas fa-chart-line" aria-hidden="true"></i>
+                    <span data-i18n="powercalc.tabRc">Carga/Descarga RC</span>
+                </button>
+                <button type="button" class="calc-tab-btn" data-calc-tab="thermal" role="tab" aria-selected="false">
+                    <i class="fas fa-temperature-high" aria-hidden="true"></i>
+                    <span data-i18n="powercalc.tabThermal">Dissipação Térmica</span>
+                </button>
+                <button type="button" class="calc-tab-btn" data-calc-tab="vdrop" role="tab" aria-selected="false">
+                    <i class="fas fa-wave-square" aria-hidden="true"></i>
+                    <span data-i18n="powercalc.tabVdrop">Queda de Tensão</span>
+                </button>
+                <button type="button" class="calc-tab-btn" data-calc-tab="filter" role="tab" aria-selected="false">
+                    <i class="fas fa-filter" aria-hidden="true"></i>
+                    <span data-i18n="powercalc.tabFilter">Filtros Eletrônicos</span>
+                </button>
+                <button type="button" class="calc-tab-btn" data-calc-tab="opamp" role="tab" aria-selected="false">
+                    <i class="fas fa-play" aria-hidden="true"></i>
+                    <span data-i18n="powercalc.tabOpamp">Amp-Op</span>
+                </button>
+                <button type="button" class="calc-tab-btn" data-calc-tab="ne555" role="tab" aria-selected="false">
+                    <i class="fas fa-clock" aria-hidden="true"></i>
+                    <span data-i18n="powercalc.tabNe555">NE555</span>
+                </button>
+                <button type="button" class="calc-tab-btn" data-calc-tab="inductor" role="tab" aria-selected="false">
+                    <i class="fas fa-coil" aria-hidden="true"></i>
+                    <span data-i18n="powercalc.tabInductor">Indutores</span>
+                </button>
+            </div>
+
+            <!-- Level 2: Sub-tabs Converters -->
+            <div class="calc-tabs pt-3 border-top mb-0 d-none" style="border-color: rgba(128, 128, 128, 0.15) !important;" data-subtabs-for="converters" role="tablist">
+                <button type="button" class="calc-tab-btn active" data-calc-tab="db" role="tab" aria-selected="true">
+                    <i class="fas fa-volume-high" aria-hidden="true"></i>
+                    <span data-i18n="powercalc.tabDb">Decibéis (dB / dBm)</span>
+                </button>
+                <button type="button" class="calc-tab-btn" data-calc-tab="freq" role="tab" aria-selected="false">
+                    <i class="fas fa-wave-square" aria-hidden="true"></i>
+                    <span data-i18n="powercalc.tabFreq">Frequência</span>
+                </button>
+                <button type="button" class="calc-tab-btn" data-calc-tab="rms" role="tab" aria-selected="false">
+                    <i class="fas fa-signal" aria-hidden="true"></i>
+                    <span data-i18n="powercalc.tabRms">RMS / Pico / Pico a Pico</span>
+                </button>
+                <button type="button" class="calc-tab-btn" data-calc-tab="adc" role="tab" aria-selected="false">
+                    <i class="fas fa-microchip" aria-hidden="true"></i>
+                    <span data-i18n="powercalc.tabAdc">Conversor ADC</span>
+                </button>
+                <button type="button" class="calc-tab-btn" data-calc-tab="rtd" role="tab" aria-selected="false">
+                    <i class="fas fa-thermometer-half" aria-hidden="true"></i>
+                    <span data-i18n="powercalc.tabRtd">RTD (PT100 / PT1000)</span>
+                </button>
+            </div>
             </div>
         </section>
 
-        <!-- PANEL 1: PSU CALCULATOR -->
-        <section id="panel-psu" class="calc-panel" role="tabpanel">
+        <!-- ============================================================== -->
+        <!-- ENERGY PANEL 1: PSU CALCULATOR                                 -->
+        <!-- ============================================================== -->
+        <section id="panel-psu" class="service-category calc-panel" role="tabpanel">
             <div class="row g-4">
                 <div class="col-12">
                     <h4 class="fw-bold mb-1" data-i18n="powercalc.psuTitle">Calculadora de Fonte para PCs</h4>
@@ -273,25 +450,25 @@
                                 <button type="button" class="help-toggle-btn" data-help-target="cpuHelpBox" aria-expanded="false" aria-controls="cpuHelpBox" title="Ver exemplos">?</button>
                             </label>
                             <select id="psuCpuPreset" class="form-select">
-                                <option value="65" data-i18n="powercalc.cpuEntry">Escritório / Entrada (65W)</option>
-                                <option value="105" selected data-i18n="powercalc.cpuMid">Intermediário / Gamer (105W)</option>
-                                <option value="125" data-i18n="powercalc.cpuHigh">Alto Desempenho (125W)</option>
-                                <option value="170" data-i18n="powercalc.cpuEnthusiast">Workstation / Enthusiast (170W)</option>
+                                <option value="40" selected data-i18n="powercalc.cpuEntry">Entrada (40W)</option>
+                                <option value="65" data-i18n="powercalc.cpuMid">Intermediário (65W)</option>
+                                <option value="125" data-i18n="powercalc.cpuHigh">Topo de linha (125W)</option>
+                                <option value="200" data-i18n="powercalc.cpuEnthusiast">Entusiasta (200W)</option>
                                 <option value="custom" data-i18n="powercalc.custom">Personalizado</option>
                             </select>
                         </div>
                         <div class="col-sm-4">
                             <label for="psuCpuWatt" class="form-label fw-semibold small" data-i18n="powercalc.lblCpuTdp">TDP CPU (W)</label>
-                            <input type="number" id="psuCpuWatt" class="form-control" min="0" max="600" step="1" value="105">
+                            <input type="number" id="psuCpuWatt" class="form-control" min="0" max="600" step="1" value="40">
                         </div>
                         <div id="cpuHelpBox" class="col-12 d-none">
                             <div class="help-info-box">
                                 <strong data-i18n="powercalc.cpuHelpTitle">Referência de Processadores (TDP típico):</strong>
                                 <ul>
-                                    <li data-i18n="powercalc.cpuHelp1"><strong>65W (Entrada):</strong> Intel Core i3 / i5 non-K, AMD Ryzen 5 5600 / 7600.</li>
-                                    <li data-i18n="powercalc.cpuHelp2"><strong>105W (Intermediário):</strong> Intel Core i5 série K, AMD Ryzen 7 5800X / 7700X.</li>
-                                    <li data-i18n="powercalc.cpuHelp3"><strong>125W (Alto Desempenho):</strong> Intel Core i7 série K, AMD Ryzen 9 7900X.</li>
-                                    <li data-i18n="powercalc.cpuHelp4"><strong>170W+ (Workstation):</strong> Intel Core i9, AMD Ryzen 9 7950X / Threadripper.</li>
+                                    <li data-i18n="powercalc.cpuHelp1">40W (Entrada): Intel Celeron / Pentium / Core i3 de baixo consumo, Athlon / Ryzen G eco.</li>
+                                    <li data-i18n="powercalc.cpuHelp2">65W (Intermediário): Intel Core i3 / i5 non-K, AMD Ryzen 5 5600 / 7600.</li>
+                                    <li data-i18n="powercalc.cpuHelp3">125W (Topo de linha): Intel Core i7 / i9 série K, AMD Ryzen 7 / 9 série X.</li>
+                                    <li data-i18n="powercalc.cpuHelp4">200W (Entusiasta): Intel Core i9 desbloqueado em carga alta, AMD Ryzen 9 / Threadripper.</li>
                                 </ul>
                             </div>
                         </div>
@@ -302,29 +479,29 @@
                                 <button type="button" class="help-toggle-btn" data-help-target="gpuHelpBox" aria-expanded="false" aria-controls="gpuHelpBox" title="Ver exemplos">?</button>
                             </label>
                             <select id="psuGpuPreset" class="form-select">
-                                <option value="0" data-i18n="powercalc.gpuNone">Vídeo Integrado (0W)</option>
-                                <option value="75" data-i18n="powercalc.gpuEntry">Entrada / Sem conector extra (75W)</option>
-                                <option value="160" selected data-i18n="powercalc.gpuMid">Intermediária (160W)</option>
-                                <option value="220" data-i18n="powercalc.gpuAdv">Avançada (220W)</option>
-                                <option value="320" data-i18n="powercalc.gpuHigh">High-End (320W)</option>
-                                <option value="450" data-i18n="powercalc.gpuTop">Topo de Linha (450W)</option>
+                                <option value="0" selected data-i18n="powercalc.gpuNone">Vídeo Integrado (0W)</option>
+                                <option value="105" data-i18n="powercalc.gpuEntry">Entrada — 75W a 130W (105W)</option>
+                                <option value="170" data-i18n="powercalc.gpuMid">Intermediária — 140W a 200W (170W)</option>
+                                <option value="250" data-i18n="powercalc.gpuAdv">Mid-High — 210W a 285W (250W)</option>
+                                <option value="325" data-i18n="powercalc.gpuHigh">Topo de Linha — 290W a 360W (325W)</option>
+                                <option value="500" data-i18n="powercalc.gpuTop">Entusiasta — 400W a 600W (500W)</option>
                                 <option value="custom" data-i18n="powercalc.custom">Personalizado</option>
                             </select>
                         </div>
                         <div class="col-sm-4">
                             <label for="psuGpuWatt" class="form-label fw-semibold small" data-i18n="powercalc.lblGpuTdp">TDP GPU (W)</label>
-                            <input type="number" id="psuGpuWatt" class="form-control" min="0" max="1000" step="1" value="160">
+                            <input type="number" id="psuGpuWatt" class="form-control" min="0" max="1000" step="1" value="0">
                         </div>
                         <div id="gpuHelpBox" class="col-12 d-none">
                             <div class="help-info-box">
-                                <strong data-i18n="powercalc.gpuHelpTitle">Referência de Placas de Vídeo (TDP típico):</strong>
+                                <strong data-i18n="powercalc.gpuHelpTitle">Referência de Placas de Vídeo (Conectores e TBP típico):</strong>
                                 <ul>
-                                    <li data-i18n="powercalc.gpuHelp1"><strong>0W (Integrada):</strong> Intel UHD / Iris Xe, AMD Radeon Graphics integrada.</li>
-                                    <li data-i18n="powercalc.gpuHelp2"><strong>75W (Entrada):</strong> GTX 1650, RX 6400 (alimentadas apenas pelo slot PCIe).</li>
-                                    <li data-i18n="powercalc.gpuHelp3"><strong>160W (Intermediária):</strong> RTX 4060, RX 7600.</li>
-                                    <li data-i18n="powercalc.gpuHelp4"><strong>220W (Avançada):</strong> RTX 4070 / 4070 Super, RX 7700 XT.</li>
-                                    <li data-i18n="powercalc.gpuHelp5"><strong>320W (High-End):</strong> RTX 4080 Super, RX 7900 XT.</li>
-                                    <li data-i18n="powercalc.gpuHelp6"><strong>450W (Topo de Linha):</strong> RTX 4090 / RTX 5090.</li>
+                                    <li data-i18n="powercalc.gpuHelp1">0W (Integrada): Intel UHD / Iris Xe, AMD Radeon Graphics integrada.</li>
+                                    <li data-i18n="powercalc.gpuHelp2">Entrada (75W–130W | Slot ou +1x 6 pinos, lim. 150W): GTX 1650, RX 6400, RX 6500 XT, RTX 3050.</li>
+                                    <li data-i18n="powercalc.gpuHelp3">Intermediária (140W–200W | Slot + 1x 8 pinos / 12VHPWR 150W, lim. 225W): RTX 4060, RTX 4060 Ti, RX 7600, Arc B580.</li>
+                                    <li data-i18n="powercalc.gpuHelp4">Mid-High (210W–285W | 1x 8p + 1x 6p ou 2x 8p, lim. 300–375W): RTX 4070 / 4070 Super, RX 7700 XT, RX 7800 XT.</li>
+                                    <li data-i18n="powercalc.gpuHelp5">Topo de Linha (290W–360W | 2x 8p ou 1x 12VHPWR 300–450W, lim. 375–525W): RTX 4070 Ti Super, RTX 4080 Super, RX 7900 XT / XTX.</li>
+                                    <li data-i18n="powercalc.gpuHelp6">Entusiasta (400W–600W | 3x 8p ou 1x 12VHPWR 600W, lim. 525–675W): RTX 4090, RTX 5090, modelos OC extremos.</li>
                                 </ul>
                             </div>
                         </div>
@@ -332,9 +509,9 @@
                         <div class="col-sm-6">
                             <label for="psuBoardWatt" class="form-label fw-semibold small" data-i18n="powercalc.lblBoard">Placa-mãe</label>
                             <select id="psuBoardWatt" class="form-select">
-                                <option value="35" data-i18n="powercalc.boardBasic">Básica / mATX (35W)</option>
-                                <option value="50" selected data-i18n="powercalc.boardMid">Intermediária / ATX (50W)</option>
-                                <option value="75" data-i18n="powercalc.boardHigh">Gamer / Workstation (75W)</option>
+                                <option value="30" selected data-i18n="powercalc.boardBasic">Básica / Mini-ITX (30W — 25–35W)</option>
+                                <option value="50" data-i18n="powercalc.boardMid">Intermediária (50W — 40–60W)</option>
+                                <option value="85" data-i18n="powercalc.boardHigh">Topo de linha / HEDT (85W — 70–100W)</option>
                             </select>
                         </div>
                         <div class="col-sm-6">
@@ -366,6 +543,8 @@
                         <div class="col-sm-6">
                             <label for="psuMargin" class="form-label fw-semibold small" data-i18n="powercalc.lblMargin">Margem de Segurança</label>
                             <select id="psuMargin" class="form-select">
+                                <option value="1.10">10%</option>
+                                <option value="1.15">15%</option>
                                 <option value="1.20">20%</option>
                                 <option value="1.25" selected data-i18n="powercalc.marginRec">25% (Recomendado)</option>
                                 <option value="1.30">30%</option>
@@ -377,7 +556,7 @@
                 <div class="col-12">
                     <div class="calc-result-card">
                         <div class="text-uppercase small fw-bold text-secondary mb-1" data-i18n="powercalc.psuRecommendedLbl">Fonte Recomendada</div>
-                        <div id="psuRecommendedOut" class="calc-result-primary mb-4">450 W</div>
+                        <div id="psuRecommendedOut" class="calc-result-primary mb-3">450 W</div>
 
                         <div class="calc-metric-row">
                             <span class="text-secondary" data-i18n="powercalc.psuPeakLbl">Consumo estimado de pico</span>
@@ -393,14 +572,38 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- HARDWARE REFERENCE BADGES (inside PSU Calculator) -->
+                <div class="col-12 pt-2 text-center">
+                    <div class="small fw-semibold text-secondary mb-2" data-i18n="powercalc.refsTitle">Referências de hardware e certificações de fontes</div>
+                    <div class="d-flex flex-wrap align-items-center justify-content-center gap-2">
+                        <a href="https://www.techpowerup.com/cpu-specs/" target="_blank" rel="noopener noreferrer" class="status-tool-badge">
+                            <i class="fas fa-microchip" aria-hidden="true"></i> TechPowerUp CPU Database
+                        </a>
+                        <a href="https://www.techpowerup.com/gpu-specs/" target="_blank" rel="noopener noreferrer" class="status-tool-badge">
+                            <i class="fas fa-display" aria-hidden="true"></i> TechPowerUp GPU Database
+                        </a>
+                        <a href="https://www.hwcompare.com/" target="_blank" rel="noopener noreferrer" class="status-tool-badge">
+                            <i class="fas fa-scale-balanced" aria-hidden="true"></i> Hardware Compare
+                        </a>
+                        <a href="https://www.cybenetics.com/index.php?option=database#view=v115&compareView=c115&sort=model%3Aasc" target="_blank" rel="noopener noreferrer" class="status-tool-badge">
+                            <i class="fas fa-award" aria-hidden="true"></i> Cybenetics
+                        </a>
+                        <a href="https://www.clearesult.com/80plus/certified-psus/all-certified-psus" target="_blank" rel="noopener noreferrer" class="status-tool-badge">
+                            <i class="fas fa-certificate" aria-hidden="true"></i> 80 Plus
+                        </a>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <!-- PANEL 2: UPS (VA -> WATTS) -->
-        <section id="panel-ups" class="calc-panel d-none" role="tabpanel">
+        <!-- ============================================================== -->
+        <!-- ENERGY PANEL 2: UPS (VA -> WATTS) + AUTONOMY + BATTERY SIZING  -->
+        <!-- ============================================================== -->
+        <section id="panel-ups" class="service-category calc-panel d-none" role="tabpanel">
             <div class="row g-4">
                 <div class="col-12">
-                    <h4 class="fw-bold mb-1" data-i18n="powercalc.upsTitle">Estimador de Potência de Nobreak</h4>
+                    <h4 class="fw-bold mb-1" data-i18n="powercalc.upsTitle">Calculadora de Nobreak</h4>
                     <p class="text-secondary small mb-3" data-i18n="powercalc.upsDesc">Nobreaks são comercializados em Volt-Ampères (VA). Converta para Watts reais aplicando o fator de potência.</p>
 
                     <div class="mb-3">
@@ -439,7 +642,7 @@
                         </div>
                     </div>
 
-                    <div class="calc-warning-box d-flex gap-2 align-items-start">
+                    <div id="upsPfWarningBox" class="calc-warning-box d-flex gap-2 align-items-start">
                         <i class="fas fa-triangle-exclamation text-warning mt-1" aria-hidden="true"></i>
                         <div>
                             <strong data-i18n="powercalc.upsWarnTitle">Atenção ao Fator de Potência (0,5):</strong>
@@ -452,7 +655,7 @@
                     <div class="calc-result-card">
                         <div class="text-uppercase small fw-bold text-secondary mb-1" data-i18n="powercalc.upsRealPowerLbl">Potência Real Estimada</div>
                         <div id="upsWattsOut" class="calc-result-primary mb-2">600 W</div>
-                        <div id="upsFormulaOut" class="small text-secondary font-monospace mb-4">1200 VA × 0,5 = 600 W</div>
+                        <div id="upsFormulaOut" class="small text-secondary font-monospace mb-3">1200 VA × 0,5 = 600 W</div>
 
                         <div class="calc-metric-row">
                             <span class="text-secondary" data-i18n="powercalc.upsKvaLbl">Potência aparente (kVA)</span>
@@ -472,11 +675,111 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Sub-block: Autonomy & Battery Bank Sizing -->
+                <div class="col-lg-6">
+                    <div class="calc-subcard">
+                        <h5 class="fw-bold mb-1"><i class="fas fa-hourglass-half text-accent me-2" aria-hidden="true"></i><span data-i18n="powercalc.autonomyTitle">Autonomia de Nobreak</span></h5>
+                        <p class="text-secondary small mb-3" data-i18n="powercalc.autonomyDesc">Estime por quanto tempo o nobreak sustenta a carga conectada.</p>
+
+                        <div class="row g-2 mb-3">
+                            <div class="col-6">
+                                <label for="upsLoadWatts" class="form-label fw-semibold small" data-i18n="powercalc.lblLoadW">Carga Conectada (W)</label>
+                                <input type="number" id="upsLoadWatts" class="form-control" min="1" value="150">
+                            </div>
+                            <div class="col-6">
+                                <label for="upsBattVolt" class="form-label fw-semibold small" data-i18n="powercalc.lblBattVolt">Tensão Bateria (V)</label>
+                                <select id="upsBattVolt" class="form-select">
+                                    <option value="12" selected>12 V</option>
+                                    <option value="24">24 V</option>
+                                    <option value="48">48 V</option>
+                                </select>
+                            </div>
+                            <div class="col-4">
+                                <label for="upsBattAh" class="form-label fw-semibold small" data-i18n="powercalc.lblBattAh">Capacidade (Ah)</label>
+                                <input type="number" id="upsBattAh" class="form-control" min="1" step="0.5" value="7">
+                            </div>
+                            <div class="col-4">
+                                <label for="upsBattCount" class="form-label fw-semibold small" data-i18n="powercalc.lblBattCount">Qtd. Baterias</label>
+                                <input type="number" id="upsBattCount" class="form-control" min="1" value="2">
+                            </div>
+                            <div class="col-4">
+                                <label for="upsInvEff" class="form-label fw-semibold small" data-i18n="powercalc.lblInvEff">Eficiência</label>
+                                <select id="upsInvEff" class="form-select">
+                                    <option value="0.80">80%</option>
+                                    <option value="0.85" selected>85%</option>
+                                    <option value="0.90">90%</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="calc-result-card mt-auto">
+                            <div class="text-uppercase small fw-bold text-secondary mb-1" data-i18n="powercalc.autonomyOutLbl">Autonomia Estimada</div>
+                            <div id="upsAutonomyOut" class="calc-result-primary mb-2">45 min</div>
+                            <div class="calc-metric-row">
+                                <span class="text-secondary" data-i18n="powercalc.autonomyWhLbl">Energia útil estimada</span>
+                                <strong id="upsEnergyWhOut">114 Wh</strong>
+                            </div>
+                            <div class="calc-metric-row">
+                                <span class="text-secondary" data-i18n="powercalc.autonomyDcLbl">Corrente nas baterias</span>
+                                <strong id="upsCurrentDrawOut">7,4 A</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="calc-subcard">
+                        <h5 class="fw-bold mb-1"><i class="fas fa-car-battery text-accent me-2" aria-hidden="true"></i><span data-i18n="powercalc.battSizeTitle">Dimensionamento de Baterias</span></h5>
+                        <p class="text-secondary small mb-3" data-i18n="powercalc.battSizeDesc">Calcule a capacidade mínima em Ah necessária para atingir o tempo de autonomia desejado.</p>
+
+                        <div class="row g-2 mb-3">
+                            <div class="col-6">
+                                <label for="battTargetLoad" class="form-label fw-semibold small" data-i18n="powercalc.lblLoadW">Carga Conectada (W)</label>
+                                <input type="number" id="battTargetLoad" class="form-control" min="1" value="200">
+                            </div>
+                            <div class="col-6">
+                                <label for="battTargetMinutes" class="form-label fw-semibold small" data-i18n="powercalc.lblTargetMin">Autonomia (min)</label>
+                                <input type="number" id="battTargetMinutes" class="form-control" min="1" value="60">
+                            </div>
+                            <div class="col-6">
+                                <label for="battSysVolt" class="form-label fw-semibold small" data-i18n="powercalc.lblSysVolt">Banco DC (V)</label>
+                                <select id="battSysVolt" class="form-select">
+                                    <option value="12" selected>12 V</option>
+                                    <option value="24">24 V</option>
+                                    <option value="48">48 V</option>
+                                </select>
+                            </div>
+                            <div class="col-6">
+                                <label for="battDod" class="form-label fw-semibold small" data-i18n="powercalc.lblDod">Descarga máx. (DoD)</label>
+                                <select id="battDod" class="form-select">
+                                    <option value="0.5">50% (Chumbo-ácido)</option>
+                                    <option value="0.8" selected>80% (Estacionária / Lítio)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="calc-result-card mt-auto">
+                            <div class="text-uppercase small fw-bold text-secondary mb-1" data-i18n="powercalc.battReqLbl">Capacidade Mínima</div>
+                            <div id="battReqAhOut" class="calc-result-primary mb-2">24,5 Ah</div>
+                            <div class="calc-metric-row">
+                                <span class="text-secondary" data-i18n="powercalc.battWhLbl">Banco necessário (bruto)</span>
+                                <strong id="battReqWhOut">294 Wh</strong>
+                            </div>
+                            <div class="calc-metric-row">
+                                <span class="text-secondary" data-i18n="powercalc.battSuggestLbl">Sugestão comercial</span>
+                                <strong id="battSuggestOut">12V / 36 Ah</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <!-- PANEL 3: CHARGER / ADAPTER POWER (V x A -> W) -->
-        <section id="panel-charger" class="calc-panel d-none" role="tabpanel">
+        <!-- ============================================================== -->
+        <!-- ENERGY PANEL 3: CHARGER / ADAPTER POWER (V x A -> W)           -->
+        <!-- ============================================================== -->
+        <section id="panel-charger" class="service-category calc-panel d-none" role="tabpanel">
             <div class="row g-4">
                 <div class="col-12">
                     <h4 class="fw-bold mb-1" data-i18n="powercalc.chargerTitle">Calculadora de Potência de Fontes de Alimentação</h4>
@@ -509,7 +812,7 @@
                     <div class="calc-result-card">
                         <div class="text-uppercase small fw-bold text-secondary mb-1" data-i18n="powercalc.chargerCommercialLbl">Equivalente comercial</div>
                         <div id="chargerCommercialOut" class="calc-result-primary mb-2">65 W</div>
-                        <div id="chargerFormulaOut" class="small text-secondary font-monospace mb-4">19,5 V × 3,34 A = 65,13 W</div>
+                        <div id="chargerFormulaOut" class="small text-secondary font-monospace mb-3">19,5 V × 3,34 A = 65,13 W</div>
 
                         <div class="calc-metric-row">
                             <span class="text-secondary" data-i18n="powercalc.chargerPowerLbl">Potência Calculada</span>
@@ -524,27 +827,1480 @@
             </div>
         </section>
 
-        <!-- HARDWARE REFERENCE BADGES -->
-        <section class="mt-4 pt-3 text-center">
-            <div class="small fw-semibold text-secondary mb-2" data-i18n="powercalc.refsTitle">Referências de hardware e certificações de fontes</div>
-            <div class="d-flex flex-wrap align-items-center justify-content-center gap-2">
-                <a href="https://www.techpowerup.com/cpu-specs/" target="_blank" rel="noopener noreferrer" class="status-tool-badge">
-                    <i class="fas fa-microchip" aria-hidden="true"></i> TechPowerUp CPU Database
-                </a>
-                <a href="https://www.techpowerup.com/gpu-specs/" target="_blank" rel="noopener noreferrer" class="status-tool-badge">
-                    <i class="fas fa-display" aria-hidden="true"></i> TechPowerUp GPU Database
-                </a>
-                <a href="https://www.hwcompare.com/" target="_blank" rel="noopener noreferrer" class="status-tool-badge">
-                    <i class="fas fa-scale-balanced" aria-hidden="true"></i> Hardware Compare
-                </a>
-                <a href="https://www.cybenetics.com/index.php?option=database#view=v115&compareView=c115&sort=model%3Aasc" target="_blank" rel="noopener noreferrer" class="status-tool-badge">
-                    <i class="fas fa-award" aria-hidden="true"></i> Cybenetics
-                </a>
-                <a href="https://www.clearesult.com/80plus/certified-psus/all-certified-psus" target="_blank" rel="noopener noreferrer" class="status-tool-badge">
-                    <i class="fas fa-certificate" aria-hidden="true"></i> 80 Plus
-                </a>
+        <!-- ============================================================== -->
+        <!-- ENERGY PANEL 4: CONSUMPTION & ELECTRICITY COST                 -->
+        <!-- ============================================================== -->
+        <section id="panel-consumption" class="service-category calc-panel d-none" role="tabpanel">
+            <div class="row g-4">
+                <div class="col-12">
+                    <h4 class="fw-bold mb-1" data-i18n="powercalc.consTitle">Consumo Energético e Custo de Energia Elétrica</h4>
+                    <p class="text-secondary small mb-4" data-i18n="powercalc.consDesc">Calcule o consumo em kWh e o impacto mensal/anual na conta de luz de qualquer equipamento ou servidor.</p>
+
+                    <div class="row g-3">
+                        <div class="col-sm-6 col-md-3">
+                            <label for="consWatts" class="form-label fw-semibold small" data-i18n="powercalc.consLblWatts">Potência (Watts)</label>
+                            <input type="text" inputmode="decimal" id="consWatts" class="form-control" value="120" placeholder="Ex: 120">
+                        </div>
+                        <div class="col-sm-6 col-md-3">
+                            <label for="consHoursDay" class="form-label fw-semibold small" data-i18n="powercalc.consLblHours">Horas por dia</label>
+                            <input type="text" inputmode="decimal" id="consHoursDay" class="form-control" value="24" placeholder="Ex: 24">
+                        </div>
+                        <div class="col-sm-6 col-md-3">
+                            <label for="consDaysMonth" class="form-label fw-semibold small" data-i18n="powercalc.consLblDays">Dias por mês</label>
+                            <input type="text" inputmode="decimal" id="consDaysMonth" class="form-control" value="30" placeholder="Ex: 30">
+                        </div>
+                        <div class="col-sm-6 col-md-3">
+                            <label for="consTariff" class="form-label fw-semibold small" data-i18n="powercalc.consLblTariff">Tarifa (por kWh)</label>
+                            <input type="text" inputmode="decimal" id="consTariff" class="form-control" value="0.92" placeholder="Ex: 0,92">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="calc-result-card">
+                        <div class="text-uppercase small fw-bold text-secondary mb-1" data-i18n="powercalc.consMonthlyCostLbl">Custo Mensal Estimado</div>
+                        <div id="consMonthlyCostOut" class="calc-result-primary mb-3">R$ 79,49</div>
+
+                        <div class="calc-metric-row">
+                            <span class="text-secondary" data-i18n="powercalc.consDailyKwhLbl">Consumo diário</span>
+                            <strong id="consDailyKwhOut">2,88 kWh</strong>
+                        </div>
+                        <div class="calc-metric-row">
+                            <span class="text-secondary" data-i18n="powercalc.consMonthlyKwhLbl">Consumo mensal</span>
+                            <strong id="consMonthlyKwhOut">86,4 kWh</strong>
+                        </div>
+                        <div class="calc-metric-row">
+                            <span class="text-secondary" data-i18n="powercalc.consYearlyCostLbl">Custo anual estimado</span>
+                            <strong id="consYearlyCostOut">R$ 953,86</strong>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
+
+        <!-- ============================================================== -->
+        <!-- CFTV PANEL 1: STORAGE (HDD / microSD) & RETENTION              -->
+        <!-- ============================================================== -->
+        <section id="panel-hdd" class="service-category calc-panel d-none" role="tabpanel">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4">
+                <div>
+                    <h4 class="fw-bold mb-1" data-i18n="powercalc.hddMainTitle">HDs para DVRs/NVRs</h4>
+                    <p class="text-secondary small mb-0" data-i18n="powercalc.hddMainDesc">Dimensione a capacidade de HD necessária para o período desejado ou estime os dias de retenção do disco instalado.</p>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <!-- Left Card: Calculate Storage Capacity -->
+                <div class="col-lg-6">
+                    <div class="calc-subcard">
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <span class="status-kpi-icon" style="width: 38px; height: 38px; font-size: 1rem;">
+                                <i class="fas fa-hard-drive" aria-hidden="true"></i>
+                            </span>
+                            <h5 class="fw-bold mb-0" data-i18n="powercalc.hddCapTitle">Calcular capacidade necessária</h5>
+                        </div>
+                        <p class="text-secondary small mb-3" data-i18n="powercalc.hddCapDesc">Calcule o tamanho de HD ou cartão microSD necessário para gravar pelo número de dias desejado.</p>
+
+                        <div class="row g-2 mb-3">
+                            <div class="col-6">
+                                <label for="hddCapCams" class="form-label fw-semibold small" data-i18n="powercalc.hddLblCams">Qtd. de câmeras</label>
+                                <input type="number" id="hddCapCams" class="form-control" min="1" value="4">
+                            </div>
+                            <div class="col-6">
+                                <label for="hddCapDays" class="form-label fw-semibold small" data-i18n="powercalc.hddLblDays">Dias de gravação</label>
+                                <input type="number" id="hddCapDays" class="form-control" min="1" value="15">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="form-label fw-semibold small mb-1" data-i18n="powercalc.hddLblMode">Modo de gravação</div>
+                            <div class="d-flex flex-wrap gap-3 small">
+                                <label class="form-check-label d-flex align-items-center gap-1">
+                                    <input type="radio" name="hddCapMode" value="24" class="form-check-input mt-0" checked>
+                                    <span data-i18n="powercalc.hddMode24">Contínuo 24h</span>
+                                </label>
+                                <label class="form-check-label d-flex align-items-center gap-1">
+                                    <input type="radio" name="hddCapMode" value="12" class="form-check-input mt-0">
+                                    <span data-i18n="powercalc.hddMode12">Movimento 12h</span>
+                                </label>
+                                <label class="form-check-label d-flex align-items-center gap-1">
+                                    <input type="radio" name="hddCapMode" value="custom" class="form-check-input mt-0">
+                                    <span data-i18n="powercalc.custom">Personalizado</span>
+                                </label>
+                            </div>
+                            <div id="hddCapHoursWrap" class="mt-2 d-none">
+                                <input type="number" id="hddCapHours" class="form-control form-control-sm" min="1" max="24" value="16" placeholder="Horas/dia">
+                            </div>
+                        </div>
+
+                        <div class="row g-2 mb-3">
+                            <div class="col-7">
+                                <label for="hddCapBitratePreset" class="form-label fw-semibold small" data-i18n="powercalc.hddLblPreset">Perfil / Resolução</label>
+                                <select id="hddCapBitratePreset" class="form-select form-select-sm">
+                                    <option value="320" selected>720p H.264 (~320 kbps)</option>
+                                    <option value="512">720p H.264 (~512 kbps)</option>
+                                    <option value="1024">1080p H.265 (~1024 kbps)</option>
+                                    <option value="1536">1080p H.264 (~1536 kbps)</option>
+                                    <option value="2048">4MP H.265 (~2048 kbps)</option>
+                                    <option value="4096">4K H.265 (~4096 kbps)</option>
+                                    <option value="custom" data-i18n="powercalc.custom">Personalizado</option>
+                                </select>
+                            </div>
+                            <div class="col-5">
+                                <label for="hddCapBitrate" class="form-label fw-semibold small" data-i18n="powercalc.hddLblBitrate">Bitrate (kbps)</label>
+                                <input type="number" id="hddCapBitrate" class="form-control form-control-sm" min="64" step="64" value="320">
+                            </div>
+                        </div>
+
+                        <div class="calc-result-card mt-auto">
+                            <div class="text-uppercase small fw-bold text-secondary mb-1" data-i18n="powercalc.hddReqOutLbl">Armazenamento Necessário</div>
+                            <div id="hddCapTbOut" class="calc-result-primary mb-2">5,31 TB</div>
+                            <div class="calc-metric-row">
+                                <span id="hddSuggestLblEl" class="text-secondary" data-i18n="powercalc.hddSuggestLbl">HD comercial sugerido</span>
+                                <strong id="hddCapSuggestOut">6 TB</strong>
+                            </div>
+                            <div class="calc-metric-row">
+                                <span class="text-secondary" data-i18n="powercalc.hddBwLbl">Banda total das câmeras</span>
+                                <strong id="hddCapBwOut">16,4 Mbps</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Card: Calculate Retention Days -->
+                <div class="col-lg-6">
+                    <div class="calc-subcard">
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <span class="status-kpi-icon" style="width: 38px; height: 38px; font-size: 1rem;">
+                                <i class="fas fa-calendar-days" aria-hidden="true"></i>
+                            </span>
+                            <h5 class="fw-bold mb-0" data-i18n="powercalc.hddRetTitle">Calcular dias de gravação</h5>
+                        </div>
+                        <p class="text-secondary small mb-3" data-i18n="powercalc.hddRetDesc">Descubra a retenção estimada em dias com base na capacidade instalada.</p>
+
+                        <div class="row g-2 mb-3">
+                            <div class="col-6">
+                                <label for="hddRetCams" class="form-label fw-semibold small" data-i18n="powercalc.hddLblCams">Qtd. de câmeras</label>
+                                <input type="number" id="hddRetCams" class="form-control" min="1" value="4">
+                            </div>
+                            <div class="col-6">
+                                <label for="hddRetTb" class="form-label fw-semibold small" data-i18n="powercalc.hddLblTb">Capacidade do HD (TB)</label>
+                                <input type="text" inputmode="decimal" id="hddRetTb" class="form-control" value="1">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="form-label fw-semibold small mb-1" data-i18n="powercalc.hddLblMode">Modo de gravação</div>
+                            <div class="d-flex flex-wrap gap-3 small">
+                                <label class="form-check-label d-flex align-items-center gap-1">
+                                    <input type="radio" name="hddRetMode" value="24" class="form-check-input mt-0" checked>
+                                    <span data-i18n="powercalc.hddMode24">Contínuo 24h</span>
+                                </label>
+                                <label class="form-check-label d-flex align-items-center gap-1">
+                                    <input type="radio" name="hddRetMode" value="12" class="form-check-input mt-0">
+                                    <span data-i18n="powercalc.hddMode12">Movimento 12h</span>
+                                </label>
+                                <label class="form-check-label d-flex align-items-center gap-1">
+                                    <input type="radio" name="hddRetMode" value="custom" class="form-check-input mt-0">
+                                    <span data-i18n="powercalc.custom">Personalizado</span>
+                                </label>
+                            </div>
+                            <div id="hddRetHoursWrap" class="mt-2 d-none">
+                                <input type="number" id="hddRetHours" class="form-control form-control-sm" min="1" max="24" value="16" placeholder="Horas/dia">
+                            </div>
+                        </div>
+
+                        <div class="row g-2 mb-3">
+                            <div class="col-7">
+                                <label for="hddRetBitratePreset" class="form-label fw-semibold small" data-i18n="powercalc.hddLblPreset">Perfil / Resolução</label>
+                                <select id="hddRetBitratePreset" class="form-select form-select-sm">
+                                    <option value="320">720p H.264 (~320 kbps)</option>
+                                    <option value="512" selected>720p H.264 (~512 kbps)</option>
+                                    <option value="1024">1080p H.265 (~1024 kbps)</option>
+                                    <option value="1536">1080p H.264 (~1536 kbps)</option>
+                                    <option value="2048">4MP H.265 (~2048 kbps)</option>
+                                    <option value="4096">4K H.265 (~4096 kbps)</option>
+                                    <option value="custom" data-i18n="powercalc.custom">Personalizado</option>
+                                </select>
+                            </div>
+                            <div class="col-5">
+                                <label for="hddRetBitrate" class="form-label fw-semibold small" data-i18n="powercalc.hddLblBitrate">Bitrate (kbps)</label>
+                                <input type="number" id="hddRetBitrate" class="form-control form-control-sm" min="64" step="64" value="512">
+                            </div>
+                        </div>
+
+                        <div class="calc-result-card mt-auto">
+                            <div class="text-uppercase small fw-bold text-secondary mb-1" data-i18n="powercalc.hddRetOutLbl">Retenção Estimada</div>
+                            <div id="hddRetDaysOut" class="calc-result-primary mb-2">22,6 dias</div>
+                            <div class="calc-metric-row">
+                                <span class="text-secondary" data-i18n="powercalc.hddDailyGbLbl">Consumo diário</span>
+                                <strong id="hddRetDailyGbOut">176,9 GB/dia</strong>
+                            </div>
+                            <div class="calc-metric-row">
+                                <span class="text-secondary" data-i18n="powercalc.hddBwLbl">Banda total das câmeras</span>
+                                <strong id="hddRetBwOut">16,4 Mbps</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- CFTV PANEL 2: microSD CARD (IP CAMERA)                         -->
+        <!-- ============================================================== -->
+        <section id="panel-sd" class="service-category calc-panel d-none" role="tabpanel">
+            <div class="mb-4">
+                <h4 class="fw-bold mb-1" data-i18n="powercalc.sdMainTitle">Cartão microSD para Câmera IP</h4>
+                <p class="text-secondary small mb-0" data-i18n="powercalc.sdMainDesc">Calcule o tamanho ideal de cartão microSD para câmeras IP ou estime os dias de gravação contínua (calibrado para bitrate variável real).</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Left Card: Calculate microSD Capacity -->
+                <div class="col-lg-6">
+                    <div class="calc-subcard">
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <span class="status-kpi-icon" style="width: 38px; height: 38px; font-size: 1rem;">
+                                <i class="fas fa-sd-card" aria-hidden="true"></i>
+                            </span>
+                            <h5 class="fw-bold mb-0" data-i18n="powercalc.sdCapTitle">Calcular capacidade do cartão</h5>
+                        </div>
+                        <p class="text-secondary small mb-3" data-i18n="powercalc.sdCapDesc">Estime o cartão microSD necessário para o número de dias desejado.</p>
+
+                        <div class="row g-2 mb-3">
+                            <div class="col-6">
+                                <label for="sdCapCams" class="form-label fw-semibold small" data-i18n="powercalc.hddLblCams">Qtd. de câmeras</label>
+                                <input type="number" id="sdCapCams" class="form-control" min="1" value="1">
+                            </div>
+                            <div class="col-6">
+                                <label for="sdCapDays" class="form-label fw-semibold small" data-i18n="powercalc.hddLblDays">Dias de gravação</label>
+                                <input type="number" id="sdCapDays" class="form-control" min="1" value="12">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="form-label fw-semibold small mb-1" data-i18n="powercalc.hddLblMode">Modo de gravação</div>
+                            <div class="d-flex flex-wrap gap-3 small">
+                                <label class="form-check-label d-flex align-items-center gap-1">
+                                    <input type="radio" name="sdCapMode" value="24" class="form-check-input mt-0" checked>
+                                    <span data-i18n="powercalc.hddMode24">Contínuo 24h</span>
+                                </label>
+                                <label class="form-check-label d-flex align-items-center gap-1">
+                                    <input type="radio" name="sdCapMode" value="12" class="form-check-input mt-0">
+                                    <span data-i18n="powercalc.hddMode12">Movimento 12h</span>
+                                </label>
+                                <label class="form-check-label d-flex align-items-center gap-1">
+                                    <input type="radio" name="sdCapMode" value="custom" class="form-check-input mt-0">
+                                    <span data-i18n="powercalc.custom">Personalizado</span>
+                                </label>
+                            </div>
+                            <div id="sdCapHoursWrap" class="mt-2 d-none">
+                                <input type="number" id="sdCapHours" class="form-control form-control-sm" min="1" max="24" value="16" placeholder="Horas/dia">
+                            </div>
+                        </div>
+
+                        <div class="row g-2 mb-3">
+                            <div class="col-7">
+                                <label for="sdCapBitratePreset" class="form-label fw-semibold small" data-i18n="powercalc.hddLblPreset">Perfil / Resolução</label>
+                                <select id="sdCapBitratePreset" class="form-select form-select-sm">
+                                    <option value="320">720p H.265 / VBR (~320 kbps)</option>
+                                    <option value="480" selected>720p VBR Padrão (~480 kbps)</option>
+                                    <option value="768">1080p H.265 / VBR (~768 kbps)</option>
+                                    <option value="1024">1080p H.264 (~1024 kbps)</option>
+                                    <option value="1536">2K / 3MP H.265 (~1536 kbps)</option>
+                                    <option value="custom" data-i18n="powercalc.custom">Personalizado</option>
+                                </select>
+                            </div>
+                            <div class="col-5">
+                                <label for="sdCapBitrate" class="form-label fw-semibold small" data-i18n="powercalc.hddLblBitrate">Bitrate (kbps)</label>
+                                <input type="number" id="sdCapBitrate" class="form-control form-control-sm" min="64" step="32" value="480">
+                            </div>
+                        </div>
+
+                        <div class="calc-result-card mt-auto">
+                            <div class="text-uppercase small fw-bold text-secondary mb-1" data-i18n="powercalc.hddReqOutLbl">Armazenamento Necessário</div>
+                            <div id="sdCapGbOut" class="calc-result-primary mb-2">62,2 GB</div>
+                            <div class="calc-metric-row">
+                                <span class="text-secondary" data-i18n="powercalc.sdSuggestLbl">Cartão microSD sugerido</span>
+                                <strong id="sdCapSuggestOut">64 GB</strong>
+                            </div>
+                            <div class="calc-metric-row">
+                                <span class="text-secondary" data-i18n="powercalc.hddBwLbl">Banda total das câmeras</span>
+                                <strong id="sdCapBwOut">0,48 Mbps</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Card: Calculate microSD Retention Days -->
+                <div class="col-lg-6">
+                    <div class="calc-subcard">
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <span class="status-kpi-icon" style="width: 38px; height: 38px; font-size: 1rem;">
+                                <i class="fas fa-calendar-days" aria-hidden="true"></i>
+                            </span>
+                            <h5 class="fw-bold mb-0" data-i18n="powercalc.hddRetTitle">Calcular dias de gravação</h5>
+                        </div>
+                        <p class="text-secondary small mb-3" data-i18n="powercalc.sdRetDesc">Descubra quantos dias de gravação cabem no cartão microSD instalado.</p>
+
+                        <div class="row g-2 mb-3">
+                            <div class="col-6">
+                                <label for="sdRetCams" class="form-label fw-semibold small" data-i18n="powercalc.hddLblCams">Qtd. de câmeras</label>
+                                <input type="number" id="sdRetCams" class="form-control" min="1" value="1">
+                            </div>
+                            <div class="col-6">
+                                <label for="sdRetGb" class="form-label fw-semibold small" data-i18n="powercalc.sdLblGb">Capacidade do cartão (GB)</label>
+                                <input type="text" inputmode="decimal" id="sdRetGb" class="form-control" value="64">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="form-label fw-semibold small mb-1" data-i18n="powercalc.hddLblMode">Modo de gravação</div>
+                            <div class="d-flex flex-wrap gap-3 small">
+                                <label class="form-check-label d-flex align-items-center gap-1">
+                                    <input type="radio" name="sdRetMode" value="24" class="form-check-input mt-0" checked>
+                                    <span data-i18n="powercalc.hddMode24">Contínuo 24h</span>
+                                </label>
+                                <label class="form-check-label d-flex align-items-center gap-1">
+                                    <input type="radio" name="sdRetMode" value="12" class="form-check-input mt-0">
+                                    <span data-i18n="powercalc.hddMode12">Movimento 12h</span>
+                                </label>
+                                <label class="form-check-label d-flex align-items-center gap-1">
+                                    <input type="radio" name="sdRetMode" value="custom" class="form-check-input mt-0">
+                                    <span data-i18n="powercalc.custom">Personalizado</span>
+                                </label>
+                            </div>
+                            <div id="sdRetHoursWrap" class="mt-2 d-none">
+                                <input type="number" id="sdRetHours" class="form-control form-control-sm" min="1" max="24" value="16" placeholder="Horas/dia">
+                            </div>
+                        </div>
+
+                        <div class="row g-2 mb-3">
+                            <div class="col-7">
+                                <label for="sdRetBitratePreset" class="form-label fw-semibold small" data-i18n="powercalc.hddLblPreset">Perfil / Resolução</label>
+                                <select id="sdRetBitratePreset" class="form-select form-select-sm">
+                                    <option value="320">720p H.265 / VBR (~320 kbps)</option>
+                                    <option value="480" selected>720p VBR Padrão (~480 kbps)</option>
+                                    <option value="768">1080p H.265 / VBR (~768 kbps)</option>
+                                    <option value="1024">1080p H.264 (~1024 kbps)</option>
+                                    <option value="1536">2K / 3MP H.265 (~1536 kbps)</option>
+                                    <option value="custom" data-i18n="powercalc.custom">Personalizado</option>
+                                </select>
+                            </div>
+                            <div class="col-5">
+                                <label for="sdRetBitrate" class="form-label fw-semibold small" data-i18n="powercalc.hddLblBitrate">Bitrate (kbps)</label>
+                                <input type="number" id="sdRetBitrate" class="form-control form-control-sm" min="64" step="32" value="480">
+                            </div>
+                        </div>
+
+                        <div class="calc-result-card mt-auto">
+                            <div class="text-uppercase small fw-bold text-secondary mb-1" data-i18n="powercalc.hddRetOutLbl">Retenção Estimada</div>
+                            <div id="sdRetDaysOut" class="calc-result-primary mb-2">12,3 dias</div>
+                            <div class="calc-metric-row">
+                                <span class="text-secondary" data-i18n="powercalc.hddDailyGbLbl">Consumo diário</span>
+                                <strong id="sdRetDailyGbOut">5,18 GB/dia</strong>
+                            </div>
+                            <div class="calc-metric-row">
+                                <span class="text-secondary" data-i18n="powercalc.hddBwLbl">Banda total das câmeras</span>
+                                <strong id="sdRetBwOut">0,48 Mbps</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- CFTV PANEL 3: CABLE VOLTAGE DROP                               -->
+        <!-- ============================================================== -->
+        <section id="panel-vdrop" class="service-category calc-panel d-none" role="tabpanel">
+            <div class="row g-4">
+                <div class="col-12">
+                    <h4 class="fw-bold mb-1" data-i18n="powercalc.vdropTitle">Queda de Tensão em Cabos</h4>
+                    <p class="text-secondary small mb-4" data-i18n="powercalc.vdropDesc">Calcule a perda de tensão em instalações de corrente contínua (câmeras 12V/24V, fitas LED, fontes remotas).</p>
+
+                    <div class="row g-3">
+                        <div class="col-sm-6 col-md-3">
+                            <label for="vdropVoltage" class="form-label fw-semibold small" data-i18n="powercalc.vdropLblVolt">Tensão da fonte (V)</label>
+                            <input type="text" inputmode="decimal" id="vdropVoltage" class="form-control" value="12">
+                        </div>
+                        <div class="col-sm-6 col-md-3">
+                            <label for="vdropCurrent" class="form-label fw-semibold small" data-i18n="powercalc.vdropLblCurr">Corrente da carga (A)</label>
+                            <input type="text" inputmode="decimal" id="vdropCurrent" class="form-control" value="1.5">
+                        </div>
+                        <div class="col-sm-6 col-md-2">
+                            <label for="vdropDistance" class="form-label fw-semibold small" data-i18n="powercalc.vdropLblDist">Distância (m)</label>
+                            <input type="text" inputmode="decimal" id="vdropDistance" class="form-control" value="30">
+                        </div>
+                        <div class="col-sm-6 col-md-2">
+                            <label for="vdropGauge" class="form-label fw-semibold small" data-i18n="powercalc.vdropLblGauge">Bitola do cabo</label>
+                            <select id="vdropGauge" class="form-select">
+                                <option value="0.205">0,20 mm² (24 AWG / Cat5e)</option>
+                                <option value="0.258">0,26 mm² (23 AWG / Cat6)</option>
+                                <option value="0.5">0,50 mm²</option>
+                                <option value="0.75">0,75 mm²</option>
+                                <option value="1.0">1,00 mm²</option>
+                                <option value="1.5" selected>1,50 mm²</option>
+                                <option value="2.5">2,50 mm²</option>
+                                <option value="4.0">4,00 mm²</option>
+                                <option value="6.0">6,00 mm²</option>
+                            </select>
+                        </div>
+                        <div class="col-sm-12 col-md-2">
+                            <label for="vdropMaterial" class="form-label fw-semibold small" data-i18n="powercalc.vdropLblMat">Condutor</label>
+                            <select id="vdropMaterial" class="form-select">
+                                <option value="0.0172" selected data-i18n="powercalc.vdropCopper">Cobre</option>
+                                <option value="0.0282" data-i18n="powercalc.vdropCca">CCA (Alumínio)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="calc-result-card">
+                        <div class="text-uppercase small fw-bold text-secondary mb-1" data-i18n="powercalc.vdropEndLbl">Tensão Estimada na Carga</div>
+                        <div id="vdropEndVoltOut" class="calc-result-primary mb-3">10,97 V</div>
+
+                        <div class="calc-metric-row">
+                            <span class="text-secondary" data-i18n="powercalc.vdropLossVLbl">Queda de tensão (ida e volta)</span>
+                            <strong id="vdropLossVoltOut">1,03 V</strong>
+                        </div>
+                        <div class="calc-metric-row">
+                            <span class="text-secondary" data-i18n="powercalc.vdropLossPctLbl">Percentual de perda</span>
+                            <strong id="vdropLossPctOut">8,6%</strong>
+                        </div>
+                        <div class="calc-metric-row">
+                            <span class="text-secondary" data-i18n="powercalc.vdropStatusLbl">Diagnóstico</span>
+                            <span id="vdropStatusOut" class="text-warning fw-bold">Atenção (5% a 10%)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- ELECTRONICS PANEL 1: RESISTOR DECODER (4, 5, 6 BANDS)          -->
+        <!-- ============================================================== -->
+        <section id="panel-resistor" class="service-category calc-panel d-none" role="tabpanel">
+            <div class="row g-4">
+                <div class="col-12">
+                    <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-3">
+                        <div>
+                            <h4 class="fw-bold mb-1" data-i18n="powercalc.resTitle">Decodificador de Resistores (4, 5 e 6 faixas)</h4>
+                            <p class="text-secondary small mb-0" data-i18n="powercalc.resDesc">Alterne entre decodificar pelas cores ou informar o valor em Ohms para descobrir a sequência de faixas.</p>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2" role="group" aria-label="Modo do resistor">
+                            <button type="button" class="preset-chip active" data-res-mode="c2v" data-i18n="powercalc.resModeC2V">Cores → Valor</button>
+                            <button type="button" class="preset-chip" data-res-mode="v2c" data-i18n="powercalc.resModeV2C">Valor → Cores</button>
+                            <button type="button" class="preset-chip" data-res-mode="smd" data-i18n="powercalc.resModeSmd">SMD</button>
+                        </div>
+                    </div>
+
+                    <div id="resPreviewWrap" class="resistor-preview-wrap mb-3">
+                        <svg viewBox="0 0 360 90" style="max-width: 340px; width: 100%; height: auto;" aria-label="Visualização do resistor">
+                            <line x1="10" y1="45" x2="75" y2="45" stroke="#9ca3af" stroke-width="6" stroke-linecap="round"/>
+                            <line x1="285" y1="45" x2="350" y2="45" stroke="#9ca3af" stroke-width="6" stroke-linecap="round"/>
+                            <rect x="75" y="18" width="210" height="54" rx="14" fill="#e5c89f" stroke="#b0895a" stroke-width="2"/>
+                            <rect id="resSvgB1" x="98" y="18" width="14" height="54" fill="#78350f"/>
+                            <rect id="resSvgB2" x="128" y="18" width="14" height="54" fill="#1f2937"/>
+                            <rect id="resSvgB3" x="158" y="18" width="14" height="54" fill="#1f2937" class="d-none"/>
+                            <rect id="resSvgMult" x="188" y="18" width="14" height="54" fill="#dc2626"/>
+                            <rect id="resSvgTol" x="224" y="18" width="14" height="54" fill="#d97706"/>
+                            <rect id="resSvgTcr" x="252" y="18" width="14" height="54" fill="#78350f" class="d-none"/>
+                        </svg>
+                    </div>
+
+                    <!-- Mode A: Colors -> Value -->
+                    <div id="resModeC2VWrap" class="row g-2">
+                        <div class="col-6 col-md-3">
+                            <label for="resBandsSelect" class="form-label fw-semibold small" data-i18n="powercalc.resLblBands">Faixas</label>
+                            <select id="resBandsSelect" class="form-select">
+                                <option value="4" selected>4 faixas</option>
+                                <option value="5">5 faixas</option>
+                                <option value="6">6 faixas</option>
+                            </select>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <label for="resBand1" class="form-label fw-semibold small" data-i18n="powercalc.resLblB1">1ª Faixa</label>
+                            <select id="resBand1" class="form-select">
+                                <option value="brown" selected>Marrom (1)</option>
+                                <option value="red">Vermelho (2)</option>
+                                <option value="orange">Laranja (3)</option>
+                                <option value="yellow">Amarelo (4)</option>
+                                <option value="green">Verde (5)</option>
+                                <option value="blue">Azul (6)</option>
+                                <option value="violet">Violeta (7)</option>
+                                <option value="gray">Cinza (8)</option>
+                                <option value="white">Branco (9)</option>
+                            </select>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <label for="resBand2" class="form-label fw-semibold small" data-i18n="powercalc.resLblB2">2ª Faixa</label>
+                            <select id="resBand2" class="form-select">
+                                <option value="black" selected>Preto (0)</option>
+                                <option value="brown">Marrom (1)</option>
+                                <option value="red">Vermelho (2)</option>
+                                <option value="orange">Laranja (3)</option>
+                                <option value="yellow">Amarelo (4)</option>
+                                <option value="green">Verde (5)</option>
+                                <option value="blue">Azul (6)</option>
+                                <option value="violet">Violeta (7)</option>
+                                <option value="gray">Cinza (8)</option>
+                                <option value="white">Branco (9)</option>
+                            </select>
+                        </div>
+                        <div id="resBand3Wrap" class="col-6 col-md-3 d-none">
+                            <label for="resBand3" class="form-label fw-semibold small" data-i18n="powercalc.resLblB3">3ª Faixa</label>
+                            <select id="resBand3" class="form-select">
+                                <option value="black" selected>Preto (0)</option>
+                                <option value="brown">Marrom (1)</option>
+                                <option value="red">Vermelho (2)</option>
+                                <option value="orange">Laranja (3)</option>
+                                <option value="yellow">Amarelo (4)</option>
+                                <option value="green">Verde (5)</option>
+                                <option value="blue">Azul (6)</option>
+                                <option value="violet">Violeta (7)</option>
+                                <option value="gray">Cinza (8)</option>
+                                <option value="white">Branco (9)</option>
+                            </select>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <label for="resBandMult" class="form-label fw-semibold small" data-i18n="powercalc.resLblMult">Multiplicador</label>
+                            <select id="resBandMult" class="form-select">
+                                <option value="black">Preto (×1 Ω)</option>
+                                <option value="brown">Marrom (×10 Ω)</option>
+                                <option value="red" selected>Vermelho (×100 Ω)</option>
+                                <option value="orange">Laranja (×1 kΩ)</option>
+                                <option value="yellow">Amarelo (×10 kΩ)</option>
+                                <option value="green">Verde (×100 kΩ)</option>
+                                <option value="blue">Azul (×1 MΩ)</option>
+                                <option value="violet">Violeta (×10 MΩ)</option>
+                                <option value="gold">Dourado (×0,1 Ω)</option>
+                                <option value="silver">Prata (×0,01 Ω)</option>
+                            </select>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <label for="resBandTol" class="form-label fw-semibold small" data-i18n="powercalc.resLblTol">Tolerância</label>
+                            <select id="resBandTol" class="form-select">
+                                <option value="brown">Marrom (±1%)</option>
+                                <option value="red">Vermelho (±2%)</option>
+                                <option value="green">Verde (±0,5%)</option>
+                                <option value="blue">Azul (±0,25%)</option>
+                                <option value="violet">Violeta (±0,1%)</option>
+                                <option value="gray">Cinza (±0,05%)</option>
+                                <option value="gold" selected>Dourado (±5%)</option>
+                                <option value="silver">Prata (±10%)</option>
+                            </select>
+                        </div>
+                        <div id="resBandTcrWrap" class="col-6 col-md-3 d-none">
+                            <label for="resBandTcr" class="form-label fw-semibold small" data-i18n="powercalc.resLblTcr">Coef. Temp. (6ª)</label>
+                            <select id="resBandTcr" class="form-select">
+                                <option value="brown" selected>Marrom (100 ppm/K)</option>
+                                <option value="red">Vermelho (50 ppm/K)</option>
+                                <option value="orange">Laranja (15 ppm/K)</option>
+                                <option value="yellow">Amarelo (25 ppm/K)</option>
+                                <option value="blue">Azul (10 ppm/K)</option>
+                                <option value="violet">Violeta (5 ppm/K)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Mode B: Value -> Colors -->
+                    <div id="resModeV2CWrap" class="row g-3 d-none">
+                        <div class="col-sm-5">
+                            <label for="resTargetInput" class="form-label fw-semibold small" data-i18n="powercalc.resLblTarget">Valor desejado (suporta k, M, G)</label>
+                            <input type="text" id="resTargetInput" class="form-control" value="120" placeholder="Ex: 120, 4.7k, 1M">
+                        </div>
+                        <div class="col-6 col-sm-3">
+                            <label for="resV2CBands" class="form-label fw-semibold small" data-i18n="powercalc.resLblBands">Faixas</label>
+                            <select id="resV2CBands" class="form-select">
+                                <option value="4">4 faixas</option>
+                                <option value="5" selected>5 faixas</option>
+                                <option value="6">6 faixas</option>
+                            </select>
+                        </div>
+                        <div class="col-6 col-sm-4">
+                            <label for="resV2CTol" class="form-label fw-semibold small" data-i18n="powercalc.resLblTol">Tolerância</label>
+                            <select id="resV2CTol" class="form-select">
+                                <option value="brown">Marrom (±1%)</option>
+                                <option value="red" selected>Vermelho (±2%)</option>
+                                <option value="green">Verde (±0,5%)</option>
+                                <option value="gold">Dourado (±5%)</option>
+                                <option value="silver">Prata (±10%)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <!-- Mode C: SMD -->
+                    <div id="resModeSmdWrap" class="d-none">
+                        <div class="mb-3">
+                            <div class="small fw-semibold text-secondary mb-2" data-i18n="powercalc.chargerPresetsLbl">Exemplos comuns:</div>
+                            <div class="d-flex flex-wrap gap-2">
+                                <button type="button" class="preset-chip active" data-smd-code="103">103</button>
+                                <button type="button" class="preset-chip" data-smd-code="4702">4702</button>
+                                <button type="button" class="preset-chip" data-smd-code="4R7">4R7</button>
+                                <button type="button" class="preset-chip" data-smd-code="01C">01C</button>
+                                <button type="button" class="preset-chip" data-smd-code="68X">68X</button>
+                            </div>
+                        </div>
+                        <label for="resSmdInput" class="form-label fw-semibold small" data-i18n="powercalc.smdLblCode">Código SMD (3 dígitos, 4 dígitos, R ou EIA-96)</label>
+                        <input type="text" id="resSmdInput" class="form-control" maxlength="6" value="103" placeholder="Ex: 103, 4702, 4R7, 01C">
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="calc-result-card">
+                        <div class="text-uppercase small fw-bold text-secondary mb-1" data-i18n="powercalc.resValueLbl">Resistência</div>
+                        <div id="resValueOut" class="calc-result-primary mb-3">1 kΩ</div>
+
+                        <div id="resSeqRow" class="calc-metric-row">
+                            <span class="text-secondary" data-i18n="powercalc.resBandsSeqLbl">Sequência de faixas</span>
+                            <strong id="resSeqOut">Marrom • Preto • Vermelho • Dourado</strong>
+                        </div>
+                        <div class="calc-metric-row">
+                            <span class="text-secondary" data-i18n="powercalc.resTolOutLbl">Tolerância</span>
+                            <strong id="resTolOut">±5%</strong>
+                        </div>
+                        <div id="resTcrRow" class="calc-metric-row d-none">
+                            <span class="text-secondary" data-i18n="powercalc.resTcrOutLbl">Coeficiente de temperatura</span>
+                            <strong id="resTcrOut">100 ppm/K</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- ELECTRONICS PANEL 2: OHM'S LAW                                 -->
+        <!-- ============================================================== -->
+        <section id="panel-ohm" class="service-category calc-panel d-none" role="tabpanel">
+            <div class="row g-4">
+                <div class="col-12">
+                    <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+                        <div>
+                            <h4 class="fw-bold mb-1" data-i18n="powercalc.ohmTitle">Lei de Ohm</h4>
+                            <p class="text-secondary small mb-0" data-i18n="powercalc.ohmDesc">Informe quaisquer 2 grandezas para calcular automaticamente as outras duas (V, I, R e P).</p>
+                        </div>
+                        <button type="button" id="ohmClearBtn" class="btn btn-sm btn-outline-secondary">
+                            <i class="fas fa-eraser me-1" aria-hidden="true"></i><span data-i18n="powercalc.clearBtn">Limpar</span>
+                        </button>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-sm-6 col-md-3">
+                            <label for="ohmVoltInput" class="form-label fw-semibold small" data-i18n="powercalc.ohmLblV">Tensão — V (Volts)</label>
+                            <input type="text" inputmode="decimal" id="ohmVoltInput" class="form-control" value="12" placeholder="Ex: 12">
+                        </div>
+                        <div class="col-sm-6 col-md-3">
+                            <label for="ohmAmpInput" class="form-label fw-semibold small" data-i18n="powercalc.ohmLblI">Corrente — I (Ampères)</label>
+                            <input type="text" inputmode="decimal" id="ohmAmpInput" class="form-control" value="" placeholder="Ex: 0,5">
+                        </div>
+                        <div class="col-sm-6 col-md-3">
+                            <label for="ohmResInput" class="form-label fw-semibold small" data-i18n="powercalc.ohmLblR">Resistência — R (Ohms)</label>
+                            <input type="text" inputmode="decimal" id="ohmResInput" class="form-control" value="24" placeholder="Ex: 24">
+                        </div>
+                        <div class="col-sm-6 col-md-3">
+                            <label for="ohmWattInput" class="form-label fw-semibold small" data-i18n="powercalc.ohmLblP">Potência — P (Watts)</label>
+                            <input type="text" inputmode="decimal" id="ohmWattInput" class="form-control" value="" placeholder="Ex: 6">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="calc-result-card">
+                        <div class="text-uppercase small fw-bold text-secondary mb-2" data-i18n="powercalc.ohmResultTitle">Grandezas Calculadas</div>
+                        <div class="row g-3 text-center">
+                            <div class="col-6 col-md-3">
+                                <div class="small text-secondary">V</div>
+                                <div id="ohmVOut" class="fs-4 fw-bold text-accent">12 V</div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="small text-secondary">I</div>
+                                <div id="ohmIOut" class="fs-4 fw-bold text-accent">0,5 A</div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="small text-secondary">R</div>
+                                <div id="ohmROut" class="fs-4 fw-bold text-accent">24 Ω</div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="small text-secondary">P</div>
+                                <div id="ohmPOut" class="fs-4 fw-bold text-accent">6 W</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- ELECTRONICS PANEL 3: CAPACITOR DECODER                         -->
+        <!-- ============================================================== -->
+        <section id="panel-capacitor" class="service-category calc-panel d-none" role="tabpanel">
+            <div class="row g-4">
+                <div class="col-12">
+                    <h4 class="fw-bold mb-1" data-i18n="powercalc.capTitle">Decodificador de Capacitores</h4>
+                    <p class="text-secondary small mb-3" data-i18n="powercalc.capDesc">Digite o código impresso no capacitor (ex: 104, 473J, 222K) para converter entre pF, nF e µF.</p>
+
+                    <div class="mb-3">
+                        <div class="small fw-semibold text-secondary mb-2" data-i18n="powercalc.chargerPresetsLbl">Exemplos comuns:</div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <button type="button" class="preset-chip" data-cap-code="101">101</button>
+                            <button type="button" class="preset-chip" data-cap-code="102">102</button>
+                            <button type="button" class="preset-chip" data-cap-code="222">222</button>
+                            <button type="button" class="preset-chip" data-cap-code="473">473</button>
+                            <button type="button" class="preset-chip active" data-cap-code="104">104</button>
+                            <button type="button" class="preset-chip" data-cap-code="105">105</button>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <label for="capCodeInput" class="form-label fw-semibold small" data-i18n="powercalc.capLblCode">Código do Capacitor</label>
+                            <input type="text" id="capCodeInput" class="form-control" maxlength="5" value="104" placeholder="Ex: 104 ou 473J">
+                        </div>
+                        <div class="col-sm-6">
+                            <label for="capTolSelect" class="form-label fw-semibold small" data-i18n="powercalc.capLblTol">Letra de Tolerância</label>
+                            <select id="capTolSelect" class="form-select">
+                                <option value="">--</option>
+                                <option value="F">F (±1%)</option>
+                                <option value="G">G (±2%)</option>
+                                <option value="J">J (±5%)</option>
+                                <option value="K" selected>K (±10%)</option>
+                                <option value="M">M (±20%)</option>
+                                <option value="Z">Z (+80% / -20%)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="calc-result-card">
+                        <div class="text-uppercase small fw-bold text-secondary mb-1" data-i18n="powercalc.capResultLbl">Capacitância</div>
+                        <div id="capMainOut" class="calc-result-primary mb-3">100 nF</div>
+
+                        <div class="calc-metric-row">
+                            <span class="text-secondary">Picofarads (pF)</span>
+                            <strong id="capPfOut">100.000 pF</strong>
+                        </div>
+                        <div class="calc-metric-row">
+                            <span class="text-secondary">Nanofarads (nF)</span>
+                            <strong id="capNfOut">100 nF</strong>
+                        </div>
+                        <div class="calc-metric-row">
+                            <span class="text-secondary">Microfarads (µF)</span>
+                            <strong id="capUfOut">0,1 µF</strong>
+                        </div>
+                        <div class="calc-metric-row">
+                            <span class="text-secondary" data-i18n="powercalc.resTolOutLbl">Tolerância</span>
+                            <strong id="capTolOut">±10%</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- ELECTRONICS PANEL 4: SERIES & PARALLEL RESISTORS               -->
+        <!-- ============================================================== -->
+        <section id="panel-resnetwork" class="service-category calc-panel d-none" role="tabpanel">
+            <div class="row g-4">
+                <div class="col-12">
+                    <h4 class="fw-bold mb-1" data-i18n="powercalc.resNetTitle">Resistores em Série e Paralelo</h4>
+                    <p class="text-secondary small mb-3" data-i18n="powercalc.resNetDesc">Informe os valores dos resistores separados por vírgula ou espaço (suporta sufixos k e M, ex: 220, 1k, 4.7k).</p>
+
+                    <label for="resNetInput" class="form-label fw-semibold small" data-i18n="powercalc.resNetLblInput">Valores dos resistores (Ω)</label>
+                    <input type="text" id="resNetInput" class="form-control" value="1k, 1k, 470" placeholder="Ex: 220, 1k, 4.7k">
+                </div>
+
+                <div class="col-12">
+                    <div class="calc-result-card">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="text-uppercase small fw-bold text-secondary mb-1" data-i18n="powercalc.resNetSeriesLbl">Associação em Série</div>
+                                <div id="resNetSeriesOut" class="calc-result-primary">2,47 kΩ</div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="text-uppercase small fw-bold text-secondary mb-1" data-i18n="powercalc.resNetParallelLbl">Associação em Paralelo</div>
+                                <div id="resNetParallelOut" class="calc-result-primary">242,27 Ω</div>
+                            </div>
+                        </div>
+                        <div class="calc-metric-row mt-3">
+                            <span class="text-secondary" data-i18n="powercalc.resNetCountLbl">Resistores considerados</span>
+                            <strong id="resNetCountOut">3</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- NEW ELECTRONICS PANELS (5..17)                                 -->
+        <!-- ============================================================== -->
+        <section id="panel-capnetwork" class="service-category calc-panel d-none" role="tabpanel">
+            <div class="row g-4">
+                <div class="col-12">
+                    <h4 class="fw-bold mb-1" data-i18n="powercalc.capNetTitle">Capacitores em Série e Paralelo</h4>
+                    <p class="text-secondary small mb-3" data-i18n="powercalc.capNetDesc">Informe os valores separados por vírgula ou espaço (suporta p, n, u, m; ex: 100n, 100n, 1u).</p>
+                    <label for="capNetInput" class="form-label fw-semibold small" data-i18n="powercalc.capNetLbl">Valores dos capacitores</label>
+                    <input type="text" id="capNetInput" class="form-control" value="100n, 100n, 1u" placeholder="Ex: 100n, 220n, 1u">
+                </div>
+                <div class="col-12">
+                    <div class="calc-result-card">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="text-uppercase small fw-bold text-secondary mb-1" data-i18n="powercalc.resNetSeriesLbl">Associação em Série</div>
+                                <div id="capNetSeriesOut" class="calc-result-primary">47,62 nF</div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="text-uppercase small fw-bold text-secondary mb-1" data-i18n="powercalc.resNetParallelLbl">Associação em Paralelo</div>
+                                <div id="capNetParallelOut" class="calc-result-primary">1,2 µF</div>
+                            </div>
+                        </div>
+                        <div class="calc-metric-row mt-3">
+                            <span class="text-secondary" data-i18n="powercalc.capNetCountLbl">Capacitores considerados</span>
+                            <strong id="capNetCountOut">3</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="panel-pcb" class="service-category calc-panel d-none" role="tabpanel">
+            <div class="row g-4">
+                <div class="col-12">
+                    <h4 class="fw-bold mb-1" data-i18n="powercalc.pcbTitle">Dimensionamento de Trilhas PCB (IPC-2221)</h4>
+                    <p class="text-secondary small mb-3" data-i18n="powercalc.pcbDesc">Calcule a largura mínima da trilha de cobre para suportar a corrente desejada.</p>
+                    <div class="row g-3">
+                        <div class="col-sm-6 col-md-3">
+                            <label for="pcbCurr" class="form-label fw-semibold small" data-i18n="powercalc.pcbLblCurr">Corrente (A)</label>
+                            <input type="text" inputmode="decimal" id="pcbCurr" class="form-control" value="2.5">
+                        </div>
+                        <div class="col-sm-6 col-md-3">
+                            <label for="pcbTemp" class="form-label fw-semibold small" data-i18n="powercalc.pcbLblTemp">Elevação ΔT (°C)</label>
+                            <input type="text" inputmode="decimal" id="pcbTemp" class="form-control" value="10">
+                        </div>
+                        <div class="col-sm-6 col-md-3">
+                            <label for="pcbOz" class="form-label fw-semibold small" data-i18n="powercalc.pcbLblOz">Espessura Cobre</label>
+                            <select id="pcbOz" class="form-select">
+                                <option value="0.5">0,5 oz (17,5 µm)</option>
+                                <option value="1" selected>1 oz (35 µm)</option>
+                                <option value="2">2 oz (70 µm)</option>
+                                <option value="3">3 oz (105 µm)</option>
+                            </select>
+                        </div>
+                        <div class="col-sm-6 col-md-3">
+                            <label for="pcbLayer" class="form-label fw-semibold small" data-i18n="powercalc.pcbLblLayer">Camada</label>
+                            <select id="pcbLayer" class="form-select">
+                                <option value="external" selected data-i18n="powercalc.pcbExt">Externa</option>
+                                <option value="internal" data-i18n="powercalc.pcbInt">Interna</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="calc-result-card">
+                        <div class="text-uppercase small fw-bold text-secondary mb-1" data-i18n="powercalc.pcbWidthLbl">Largura Mínima da Trilha</div>
+                        <div id="pcbWidthMmOut" class="calc-result-primary mb-3">1,05 mm</div>
+                        <div class="calc-metric-row">
+                            <span class="text-secondary" data-i18n="powercalc.pcbMilLbl">Largura em mils</span>
+                            <strong id="pcbWidthMilOut">41,4 mil</strong>
+                        </div>
+                        <div class="calc-metric-row">
+                            <span class="text-secondary" data-i18n="powercalc.pcbAreaLbl">Área da seção transversal</span>
+                            <strong id="pcbAreaOut">57,1 mil²</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="panel-vdiv" class="service-category calc-panel d-none" role="tabpanel">
+            <div class="row g-4">
+                <div class="col-12">
+                    <h4 class="fw-bold mb-1" data-i18n="powercalc.vdivTitle">Divisor de Tensão Resistivo</h4>
+                    <p class="text-secondary small mb-3" data-i18n="powercalc.vdivDesc">Calcule a tensão de saída (Vout) entre R1 e R2 (suporta k e M).</p>
+                    <div class="row g-3">
+                        <div class="col-sm-4">
+                            <label for="vdivVin" class="form-label fw-semibold small" data-i18n="powercalc.vdivLblVin">Tensão de Entrada Vin (V)</label>
+                            <input type="text" inputmode="decimal" id="vdivVin" class="form-control" value="12">
+                        </div>
+                        <div class="col-sm-4">
+                            <label for="vdivR1" class="form-label fw-semibold small">R1 (Ω)</label>
+                            <input type="text" id="vdivR1" class="form-control" value="10k">
+                        </div>
+                        <div class="col-sm-4">
+                            <label for="vdivR2" class="form-label fw-semibold small">R2 (Ω)</label>
+                            <input type="text" id="vdivR2" class="form-control" value="4.7k">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="calc-result-card">
+                        <div class="text-uppercase small fw-bold text-secondary mb-1" data-i18n="powercalc.vdivOutLbl">Tensão de Saída (Vout)</div>
+                        <div id="vdivVoutOut" class="calc-result-primary mb-3">3,837 V</div>
+                        <div class="calc-metric-row">
+                            <span class="text-secondary" data-i18n="powercalc.vdivCurrLbl">Corrente no divisor</span>
+                            <strong id="vdivCurrOut">0,82 mA</strong>
+                        </div>
+                        <div class="calc-metric-row">
+                            <span class="text-secondary" data-i18n="powercalc.vdivPowLbl">Potência total dissipada</span>
+                            <strong id="vdivPowerOut">9,80 mW</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="panel-led" class="service-category calc-panel d-none" role="tabpanel">
+            <div class="row g-4">
+                <div class="col-12">
+                    <h4 class="fw-bold mb-1" data-i18n="powercalc.ledTitle">Dimensionamento de Resistor para LED</h4>
+                    <p class="text-secondary small mb-3" data-i18n="powercalc.ledDesc">Calcule o resistor limitador de corrente para um ou mais LEDs em série.</p>
+                    <div class="row g-3">
+                        <div class="col-sm-6 col-md-2">
+                            <label for="ledVin" class="form-label fw-semibold small" data-i18n="powercalc.ledLblVin">Fonte (V)</label>
+                            <input type="text" inputmode="decimal" id="ledVin" class="form-control" value="12">
+                        </div>
+                        <div class="col-sm-6 col-md-4">
+                            <label for="ledPreset" class="form-label fw-semibold small" data-i18n="powercalc.ledLblColor">Tipo / Cor do LED</label>
+                            <select id="ledPreset" class="form-select">
+                                <option value="1.2">Infravermelho IR (1,2V)</option>
+                                <option value="1.8">Vermelho (1,8V)</option>
+                                <option value="2.1">Amarelo / Laranja (2,1V)</option>
+                                <option value="2.2">Verde padrão (2,2V)</option>
+                                <option value="3.2" selected>Azul / Branco / UV (3,2V)</option>
+                                <option value="custom" data-i18n="powercalc.custom">Personalizado</option>
+                            </select>
+                        </div>
+                        <div class="col-sm-4 col-md-2">
+                            <label for="ledVf" class="form-label fw-semibold small">Vf (V)</label>
+                            <input type="text" inputmode="decimal" id="ledVf" class="form-control" value="3.2">
+                        </div>
+                        <div class="col-sm-4 col-md-2">
+                            <label for="ledIf" class="form-label fw-semibold small" data-i18n="powercalc.ledLblIf">Corrente (mA)</label>
+                            <input type="text" inputmode="decimal" id="ledIf" class="form-control" value="20">
+                        </div>
+                        <div class="col-sm-4 col-md-2">
+                            <label for="ledCount" class="form-label fw-semibold small" data-i18n="powercalc.ledLblQty">LEDs em série</label>
+                            <input type="number" id="ledCount" class="form-control" min="1" value="1">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="calc-result-card">
+                        <div class="text-uppercase small fw-bold text-secondary mb-1" data-i18n="powercalc.ledResLbl">Resistor Recomendado (E24)</div>
+                        <div id="ledStdOut" class="calc-result-primary mb-3">470 Ω</div>
+                        <div class="calc-metric-row">
+                            <span class="text-secondary" data-i18n="powercalc.ledExactLbl">Valor exato calculado</span>
+                            <strong id="ledResOut">440 Ω</strong>
+                        </div>
+                        <div class="calc-metric-row">
+                            <span class="text-secondary" data-i18n="powercalc.ledPowLbl">Potência dissipada no resistor</span>
+                            <strong id="ledPowerOut">176 mW</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="panel-zener" class="service-category calc-panel d-none" role="tabpanel">
+            <div class="row g-4">
+                <div class="col-12">
+                    <h4 class="fw-bold mb-1" data-i18n="powercalc.zenerTitle">Regulador com Diodo Zener</h4>
+                    <p class="text-secondary small mb-3" data-i18n="powercalc.zenerDesc">Dimensione o resistor série (Rs) e a potência mínima do diodo Zener.</p>
+                    <div class="row g-3">
+                        <div class="col-sm-4">
+                            <label for="zenerVin" class="form-label fw-semibold small" data-i18n="powercalc.zenerLblVin">Tensão de Entrada (V)</label>
+                            <input type="text" inputmode="decimal" id="zenerVin" class="form-control" value="12">
+                        </div>
+                        <div class="col-sm-4">
+                            <label for="zenerVz" class="form-label fw-semibold small" data-i18n="powercalc.zenerLblVz">Tensão Zener Vz (V)</label>
+                            <input type="text" inputmode="decimal" id="zenerVz" class="form-control" value="5.1">
+                        </div>
+                        <div class="col-sm-4">
+                            <label for="zenerIload" class="form-label fw-semibold small" data-i18n="powercalc.zenerLblIl">Corrente da Carga (mA)</label>
+                            <input type="text" inputmode="decimal" id="zenerIload" class="form-control" value="25">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="calc-result-card">
+                        <div class="text-uppercase small fw-bold text-secondary mb-1" data-i18n="powercalc.zenerRsLbl">Resistor Série (Rs)</div>
+                        <div id="zenerRsOut" class="calc-result-primary mb-3">230 Ω</div>
+                        <div class="calc-metric-row">
+                            <span class="text-secondary" data-i18n="powercalc.zenerPzLbl">Potência máx. no Zener (sem carga)</span>
+                            <strong id="zenerPzOut">153 mW</strong>
+                        </div>
+                        <div class="calc-metric-row">
+                            <span class="text-secondary" data-i18n="powercalc.zenerPrsLbl">Potência dissipada em Rs</span>
+                            <strong id="zenerPrsOut">207 mW</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="panel-rc" class="service-category calc-panel d-none" role="tabpanel">
+            <div class="row g-4">
+                <div class="col-12">
+                    <h4 class="fw-bold mb-1" data-i18n="powercalc.rcTitle">Carga e Descarga de Capacitores (RC)</h4>
+                    <p class="text-secondary small mb-3" data-i18n="powercalc.rcDesc">Calcule a constante de tempo τ e a tensão no capacitor após o tempo t.</p>
+                    <div class="row g-3">
+                        <div class="col-sm-3">
+                            <label for="rcR" class="form-label fw-semibold small" data-i18n="powercalc.rcLblR">Resistência R (Ω)</label>
+                            <input type="text" id="rcR" class="form-control" value="10k">
+                        </div>
+                        <div class="col-sm-3">
+                            <label for="rcC" class="form-label fw-semibold small" data-i18n="powercalc.rcLblC">Capacitância C</label>
+                            <input type="text" id="rcC" class="form-control" value="100u">
+                        </div>
+                        <div class="col-sm-3">
+                            <label for="rcV0" class="form-label fw-semibold small" data-i18n="powercalc.rcLblV">Tensão V0 (V)</label>
+                            <input type="text" inputmode="decimal" id="rcV0" class="form-control" value="5">
+                        </div>
+                        <div class="col-sm-3">
+                            <label for="rcT" class="form-label fw-semibold small" data-i18n="powercalc.rcLblT">Tempo t (ms)</label>
+                            <input type="text" inputmode="decimal" id="rcT" class="form-control" value="1000">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="calc-result-card">
+                        <div class="text-uppercase small fw-bold text-secondary mb-1" data-i18n="powercalc.rcTauLbl">Constante de Tempo (τ = R × C)</div>
+                        <div id="rcTauOut" class="calc-result-primary mb-3">1 s</div>
+                        <div class="calc-metric-row">
+                            <span class="text-secondary" data-i18n="powercalc.rc5TauLbl">Carga completa (~99,3% / 5τ)</span>
+                            <strong id="rc5TauOut">5 s</strong>
+                        </div>
+                        <div class="calc-metric-row">
+                            <span class="text-secondary" data-i18n="powercalc.rcChargeLbl">Tensão na carga em t</span>
+                            <strong id="rcChargeOut">3,161 V</strong>
+                        </div>
+                        <div class="calc-metric-row">
+                            <span class="text-secondary" data-i18n="powercalc.rcDischargeLbl">Tensão na descarga em t</span>
+                            <strong id="rcDischargeOut">1,839 V</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="panel-thermal" class="service-category calc-panel d-none" role="tabpanel">
+            <div class="row g-4">
+                <div class="col-12">
+                    <h4 class="fw-bold mb-1" data-i18n="powercalc.thermTitle">Dissipação de Potência e Análise Térmica</h4>
+                    <p class="text-secondary small mb-3" data-i18n="powercalc.thermDesc">Estime a temperatura da junção (Tj) com base na potência dissipada e resistências térmicas.</p>
+                    <div class="row g-3">
+                        <div class="col-6 col-md-2">
+                            <label for="thermP" class="form-label fw-semibold small" data-i18n="powercalc.thermLblP">Potência (W)</label>
+                            <input type="text" inputmode="decimal" id="thermP" class="form-control" value="15">
+                        </div>
+                        <div class="col-6 col-md-2">
+                            <label for="thermTa" class="form-label fw-semibold small" data-i18n="powercalc.thermLblTa">Ambiente Ta (°C)</label>
+                            <input type="text" inputmode="decimal" id="thermTa" class="form-control" value="25">
+                        </div>
+                        <div class="col-4 col-md-2">
+                            <label for="thermRjc" class="form-label fw-semibold small">RθJC (°C/W)</label>
+                            <input type="text" inputmode="decimal" id="thermRjc" class="form-control" value="1.5">
+                        </div>
+                        <div class="col-4 col-md-3">
+                            <label for="thermRcs" class="form-label fw-semibold small">RθCS Pasta/Pad (°C/W)</label>
+                            <input type="text" inputmode="decimal" id="thermRcs" class="form-control" value="0.5">
+                        </div>
+                        <div class="col-4 col-md-3">
+                            <label for="thermRsa" class="form-label fw-semibold small">RθSA Dissipador (°C/W)</label>
+                            <input type="text" inputmode="decimal" id="thermRsa" class="form-control" value="3.0">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="calc-result-card">
+                        <div class="text-uppercase small fw-bold text-secondary mb-1" data-i18n="powercalc.thermTjLbl">Temperatura de Junção Estimada (Tj)</div>
+                        <div id="thermTjOut" class="calc-result-primary mb-3">100 °C</div>
+                        <div class="calc-metric-row">
+                            <span class="text-secondary" data-i18n="powercalc.thermDeltaLbl">Elevação térmica (ΔT)</span>
+                            <strong id="thermDeltaOut">+75 °C</strong>
+                        </div>
+                        <div class="calc-metric-row">
+                            <span class="text-secondary" data-i18n="powercalc.thermRtotLbl">Resistência térmica total</span>
+                            <strong id="thermRtotalOut">5 °C/W</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="panel-filter" class="service-category calc-panel d-none" role="tabpanel">
+            <div class="row g-4">
+                <div class="col-12">
+                    <h4 class="fw-bold mb-1" data-i18n="powercalc.filtTitle">Filtros Eletrônicos (Passa-Baixa / Passa-Alta)</h4>
+                    <p class="text-secondary small mb-3" data-i18n="powercalc.filtDesc">Calcule a frequência de corte (-3 dB) de filtros passivos RC ou RL de 1ª ordem.</p>
+                    <div class="row g-3">
+                        <div class="col-sm-4">
+                            <label for="filtType" class="form-label fw-semibold small" data-i18n="powercalc.filtLblType">Topologia</label>
+                            <select id="filtType" class="form-select">
+                                <option value="rc" selected data-i18n="powercalc.filtRc">Filtro RC</option>
+                                <option value="rl" data-i18n="powercalc.filtRl">Filtro RL</option>
+                            </select>
+                        </div>
+                        <div class="col-sm-4">
+                            <label for="filtR" class="form-label fw-semibold small" data-i18n="powercalc.rcLblR">Resistência R (Ω)</label>
+                            <input type="text" id="filtR" class="form-control" value="1k">
+                        </div>
+                        <div class="col-sm-4">
+                            <label id="filtValLbl" for="filtVal" class="form-label fw-semibold small" data-i18n="powercalc.filtLblC">Capacitância (ex: 100n, 1u)</label>
+                            <input type="text" id="filtVal" class="form-control" value="100n">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="calc-result-card">
+                        <div class="text-uppercase small fw-bold text-secondary mb-1" data-i18n="powercalc.filtFcLbl">Frequência de Corte (fc)</div>
+                        <div id="filtFcOut" class="calc-result-primary mb-3">1,59 kHz</div>
+                        <div class="calc-metric-row">
+                            <span class="text-secondary" data-i18n="powercalc.filtTauLbl">Constante de tempo (τ)</span>
+                            <strong id="filtTauOut">100 µs</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="panel-opamp" class="service-category calc-panel d-none" role="tabpanel">
+            <div class="row g-4">
+                <div class="col-12">
+                    <h4 class="fw-bold mb-1" data-i18n="powercalc.opTitle">Amplificadores Operacionais (Amp-Op)</h4>
+                    <p class="text-secondary small mb-3" data-i18n="powercalc.opDesc">Calcule o ganho de tensão e Vout nas configurações inversora e não-inversora.</p>
+                    <div class="row g-3">
+                        <div class="col-sm-3">
+                            <label for="opMode" class="form-label fw-semibold small" data-i18n="powercalc.opLblMode">Configuração</label>
+                            <select id="opMode" class="form-select">
+                                <option value="noninv" selected data-i18n="powercalc.opNonInv">Não-Inversor</option>
+                                <option value="inv" data-i18n="powercalc.opInv">Inversor</option>
+                            </select>
+                        </div>
+                        <div class="col-sm-3">
+                            <label for="opRin" class="form-label fw-semibold small">Rin / R1 (Ω)</label>
+                            <input type="text" id="opRin" class="form-control" value="1k">
+                        </div>
+                        <div class="col-sm-3">
+                            <label for="opRf" class="form-label fw-semibold small">Rf (Ω)</label>
+                            <input type="text" id="opRf" class="form-control" value="10k">
+                        </div>
+                        <div class="col-sm-3">
+                            <label for="opVin" class="form-label fw-semibold small">Vin (V)</label>
+                            <input type="text" inputmode="decimal" id="opVin" class="form-control" value="0.5">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="calc-result-card">
+                        <div class="text-uppercase small fw-bold text-secondary mb-1" data-i18n="powercalc.opVoutLbl">Tensão de Saída (Vout)</div>
+                        <div id="opVoutOut" class="calc-result-primary mb-3">5,5 V</div>
+                        <div class="calc-metric-row">
+                            <span class="text-secondary" data-i18n="powercalc.opGainLbl">Ganho de tensão (Av)</span>
+                            <strong id="opGainOut">11×</strong>
+                        </div>
+                        <div class="calc-metric-row">
+                            <span class="text-secondary" data-i18n="powercalc.opDbLbl">Ganho em dB</span>
+                            <strong id="opDbOut">20,83 dB</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="panel-ne555" class="service-category calc-panel d-none" role="tabpanel">
+            <div class="row g-4">
+                <div class="col-12">
+                    <h4 class="fw-bold mb-1" data-i18n="powercalc.neTitle">Temporizador NE555</h4>
+                    <p class="text-secondary small mb-3" data-i18n="powercalc.neDesc">Calcule frequência, período e duty cycle no modo Astável ou largura de pulso no Monoestável.</p>
+                    <div class="row g-3">
+                        <div class="col-sm-3">
+                            <label for="neMode" class="form-label fw-semibold small" data-i18n="powercalc.neLblMode">Modo</label>
+                            <select id="neMode" class="form-select">
+                                <option value="astable" selected data-i18n="powercalc.neAstable">Astável</option>
+                                <option value="mono" data-i18n="powercalc.neMono">Monoestável</option>
+                            </select>
+                        </div>
+                        <div class="col-sm-3">
+                            <label for="neR1" class="form-label fw-semibold small">R1 (Ω)</label>
+                            <input type="text" id="neR1" class="form-control" value="1k">
+                        </div>
+                        <div id="neR2Wrap" class="col-sm-3">
+                            <label for="neR2" class="form-label fw-semibold small">R2 (Ω)</label>
+                            <input type="text" id="neR2" class="form-control" value="10k">
+                        </div>
+                        <div class="col-sm-3">
+                            <label for="neC" class="form-label fw-semibold small">C (ex: 10u, 100n)</label>
+                            <input type="text" id="neC" class="form-control" value="10u">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="calc-result-card">
+                        <div id="neMainLbl" class="text-uppercase small fw-bold text-secondary mb-1" data-i18n="powercalc.neFreqLbl">Frequência de Oscilação</div>
+                        <div id="neMainOut" class="calc-result-primary mb-3">6,86 Hz</div>
+                        <div class="calc-metric-row">
+                            <span class="text-secondary" data-i18n="powercalc.nePeriodLbl">Período (T)</span>
+                            <strong id="nePeriodOut">145,5 ms</strong>
+                        </div>
+                        <div class="calc-metric-row">
+                            <span class="text-secondary" data-i18n="powercalc.neDutyLbl">Duty Cycle</span>
+                            <strong id="neDutyOut">52,4%</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="panel-inductor" class="service-category calc-panel d-none" role="tabpanel">
+            <div class="row g-4">
+                <div class="col-12">
+                    <h4 class="fw-bold mb-1" data-i18n="powercalc.indTitle">Dimensionamento de Indutores (Núcleo de Ar)</h4>
+                    <p class="text-secondary small mb-3" data-i18n="powercalc.indDesc">Calcule a indutância de bobinas solenóides de camada única pela fórmula de Wheeler.</p>
+                    <div class="row g-3">
+                        <div class="col-sm-4">
+                            <label for="indTurns" class="form-label fw-semibold small" data-i18n="powercalc.indLblN">Número de espiras (N)</label>
+                            <input type="number" id="indTurns" class="form-control" min="1" value="20">
+                        </div>
+                        <div class="col-sm-4">
+                            <label for="indDiam" class="form-label fw-semibold small" data-i18n="powercalc.indLblD">Diâmetro da bobina (mm)</label>
+                            <input type="text" inputmode="decimal" id="indDiam" class="form-control" value="10">
+                        </div>
+                        <div class="col-sm-4">
+                            <label for="indLen" class="form-label fw-semibold small" data-i18n="powercalc.indLblL">Comprimento da bobina (mm)</label>
+                            <input type="text" inputmode="decimal" id="indLen" class="form-control" value="20">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="calc-result-card">
+                        <div class="text-uppercase small fw-bold text-secondary mb-1" data-i18n="powercalc.indResLbl">Indutância Estimada</div>
+                        <div id="indUhOut" class="calc-result-primary mb-3">1,61 µH</div>
+                        <div class="calc-metric-row">
+                            <span class="text-secondary" data-i18n="powercalc.indMhLbl">Valor em milihenries (mH)</span>
+                            <strong id="indMhOut">0,0016 mH</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- CONVERTERS PANELS                                              -->
+        <!-- ============================================================== -->
+        <section id="panel-db" class="service-category calc-panel d-none" role="tabpanel">
+            <div class="row g-4">
+                <div class="col-12">
+                    <h4 class="fw-bold mb-1" data-i18n="powercalc.dbTitle">Conversor de Decibéis (dB e dBm)</h4>
+                    <p class="text-secondary small mb-3" data-i18n="powercalc.dbDesc">Calcule ganhos/atenuações em dB ou converta entre dBm e mW/W.</p>
+                    <div class="row g-3">
+                        <div class="col-sm-4">
+                            <label for="dbMode" class="form-label fw-semibold small" data-i18n="powercalc.dbLblMode">Tipo de cálculo</label>
+                            <select id="dbMode" class="form-select">
+                                <option value="power" selected data-i18n="powercalc.dbModePow">Razão de Potência (10·log10)</option>
+                                <option value="voltage" data-i18n="powercalc.dbModeVolt">Razão de Tensão/Corrente (20·log10)</option>
+                                <option value="dbm2mw">dBm → mW / W</option>
+                                <option value="mw2dbm">mW → dBm</option>
+                            </select>
+                        </div>
+                        <div class="col-sm-4">
+                            <label id="dbInput1Lbl" for="dbInput1" class="form-label fw-semibold small" data-i18n="powercalc.dbLblVal1">Valor Medido / Saída</label>
+                            <input type="text" inputmode="decimal" id="dbInput1" class="form-control" value="10">
+                        </div>
+                        <div id="dbRefWrap" class="col-sm-4">
+                            <label id="dbInput2Lbl" for="dbInput2" class="form-label fw-semibold small" data-i18n="powercalc.dbLblVal2">Referência / Entrada</label>
+                            <input type="text" inputmode="decimal" id="dbInput2" class="form-control" value="1">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="calc-result-card">
+                        <div class="text-uppercase small fw-bold text-secondary mb-1" data-i18n="powercalc.dbResLbl">Resultado</div>
+                        <div id="dbMainOut" class="calc-result-primary mb-3">10 dB</div>
+                        <div class="calc-metric-row">
+                            <span class="text-secondary" data-i18n="powercalc.dbAux1Lbl">Equivalente linear / mW</span>
+                            <strong id="dbAux1Out">10×</strong>
+                        </div>
+                        <div class="calc-metric-row">
+                            <span class="text-secondary" data-i18n="powercalc.dbAux2Lbl">Percentual / Watts</span>
+                            <strong id="dbAux2Out">1000%</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="panel-freq" class="service-category calc-panel d-none" role="tabpanel">
+            <div class="row g-4">
+                <div class="col-12">
+                    <h4 class="fw-bold mb-1" data-i18n="powercalc.freqTitle">Conversor de Frequência e Período</h4>
+                    <p class="text-secondary small mb-3" data-i18n="powercalc.freqDesc">Converta entre Hz, kHz, MHz, GHz, período (T) e RPM.</p>
+                    <div class="row g-3">
+                        <div class="col-sm-8">
+                            <label for="freqInput" class="form-label fw-semibold small" data-i18n="powercalc.freqLblVal">Frequência</label>
+                            <input type="text" inputmode="decimal" id="freqInput" class="form-control" value="60">
+                        </div>
+                        <div class="col-sm-4">
+                            <label for="freqUnit" class="form-label fw-semibold small" data-i18n="powercalc.freqLblUnit">Unidade</label>
+                            <select id="freqUnit" class="form-select">
+                                <option value="1" selected>Hz</option>
+                                <option value="1000">kHz</option>
+                                <option value="1000000">MHz</option>
+                                <option value="1000000000">GHz</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="calc-result-card">
+                        <div class="text-uppercase small fw-bold text-secondary mb-1" data-i18n="powercalc.freqPeriodLbl">Período (T = 1 / f)</div>
+                        <div id="freqPeriodOut" class="calc-result-primary mb-3">16,6667 ms</div>
+                        <div class="calc-metric-row"><span class="text-secondary">Hz</span><strong id="freqHzOut">60 Hz</strong></div>
+                        <div class="calc-metric-row"><span class="text-secondary">kHz</span><strong id="freqKhzOut">0,06 kHz</strong></div>
+                        <div class="calc-metric-row"><span class="text-secondary">MHz</span><strong id="freqMhzOut">0,00006 MHz</strong></div>
+                        <div class="calc-metric-row"><span class="text-secondary">GHz</span><strong id="freqGhzOut">0 GHz</strong></div>
+                        <div class="calc-metric-row"><span class="text-secondary">RPM</span><strong id="freqRpmOut">3.600 RPM</strong></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="panel-rms" class="service-category calc-panel d-none" role="tabpanel">
+            <div class="row g-4">
+                <div class="col-12">
+                    <h4 class="fw-bold mb-1" data-i18n="powercalc.rmsTitle">Conversor RMS, Pico e Pico a Pico</h4>
+                    <p class="text-secondary small mb-3" data-i18n="powercalc.rmsDesc">Para sinais senoidais: informe qualquer uma das grandezas para converter todas as demais.</p>
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <label for="rmsInput" class="form-label fw-semibold small" data-i18n="powercalc.rmsLblVal">Valor</label>
+                            <input type="text" inputmode="decimal" id="rmsInput" class="form-control" value="127">
+                        </div>
+                        <div class="col-sm-6">
+                            <label for="rmsType" class="form-label fw-semibold small" data-i18n="powercalc.rmsLblType">Grandeza informada</label>
+                            <select id="rmsType" class="form-select">
+                                <option value="rms" selected>Vrms (Valor Eficaz)</option>
+                                <option value="peak">Vp (Pico)</option>
+                                <option value="pp">Vpp (Pico a Pico)</option>
+                                <option value="avg">Vavg (Médio retificado)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="calc-result-card">
+                        <div class="row g-3 text-center">
+                            <div class="col-6 col-md-3">
+                                <div class="small text-secondary">Vrms</div>
+                                <div id="rmsOut" class="fs-4 fw-bold text-accent">127 V</div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="small text-secondary">Vp</div>
+                                <div id="rmsPeakOut" class="fs-4 fw-bold text-accent">179,605 V</div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="small text-secondary">Vpp</div>
+                                <div id="rmsPpOut" class="fs-4 fw-bold text-accent">359,21 V</div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="small text-secondary">Vavg</div>
+                                <div id="rmsAvgOut" class="fs-4 fw-bold text-accent">114,341 V</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="panel-adc" class="service-category calc-panel d-none" role="tabpanel">
+            <div class="row g-4">
+                <div class="col-12">
+                    <h4 class="fw-bold mb-1" data-i18n="powercalc.adcTitle">Conversor Analógico–Digital (ADC)</h4>
+                    <p class="text-secondary small mb-3" data-i18n="powercalc.adcDesc">Calcule resolução por passo (LSB) e converta entre código digital e tensão analógica.</p>
+                    <div class="row g-3">
+                        <div class="col-sm-3">
+                            <label for="adcBits" class="form-label fw-semibold small" data-i18n="powercalc.adcLblBits">Resolução (bits)</label>
+                            <select id="adcBits" class="form-select">
+                                <option value="8">8 bits</option>
+                                <option value="10" selected>10 bits</option>
+                                <option value="12">12 bits</option>
+                                <option value="16">16 bits</option>
+                                <option value="24">24 bits</option>
+                            </select>
+                        </div>
+                        <div class="col-sm-3">
+                            <label for="adcVref" class="form-label fw-semibold small">Vref (V)</label>
+                            <input type="text" inputmode="decimal" id="adcVref" class="form-control" value="5">
+                        </div>
+                        <div class="col-sm-3">
+                            <label for="adcDir" class="form-label fw-semibold small" data-i18n="powercalc.adcLblDir">Direção</label>
+                            <select id="adcDir" class="form-select">
+                                <option value="d2v" selected data-i18n="powercalc.adcD2V">Código → Tensão</option>
+                                <option value="v2d" data-i18n="powercalc.adcV2D">Tensão → Código</option>
+                            </select>
+                        </div>
+                        <div class="col-sm-3">
+                            <label id="adcValLbl" for="adcValInput" class="form-label fw-semibold small" data-i18n="powercalc.adcLblCode">Código Digital</label>
+                            <input type="text" inputmode="decimal" id="adcValInput" class="form-control" value="512">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="calc-result-card">
+                        <div class="text-uppercase small fw-bold text-secondary mb-1" data-i18n="powercalc.adcResLbl">Valor Convertido</div>
+                        <div id="adcMainOut" class="calc-result-primary mb-3">2,5024 V</div>
+                        <div class="calc-metric-row">
+                            <span class="text-secondary" data-i18n="powercalc.adcLevelsLbl">Níveis (2^N)</span>
+                            <strong id="adcLevelsOut">1.024 (0 – 1.023)</strong>
+                        </div>
+                        <div class="calc-metric-row">
+                            <span class="text-secondary" data-i18n="powercalc.adcStepLbl">Passo por bit (1 LSB)</span>
+                            <strong id="adcStepOut">4,8828 mV</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="panel-rtd" class="service-category calc-panel d-none" role="tabpanel">
+            <div class="row g-4">
+                <div class="col-12">
+                    <h4 class="fw-bold mb-1" data-i18n="powercalc.rtdTitle">Conversor RTD (PT100 / PT1000)</h4>
+                    <p class="text-secondary small mb-3" data-i18n="powercalc.rtdDesc">Conversão bidirecional entre Temperatura (°C) e Resistência (Ω) pela norma IEC 60751.</p>
+                    <div class="row g-3">
+                        <div class="col-sm-4">
+                            <label for="rtdType" class="form-label fw-semibold small" data-i18n="powercalc.rtdLblSensor">Sensor</label>
+                            <select id="rtdType" class="form-select">
+                                <option value="100" selected>PT100 (100 Ω @ 0°C)</option>
+                                <option value="1000">PT1000 (1000 Ω @ 0°C)</option>
+                            </select>
+                        </div>
+                        <div class="col-sm-4">
+                            <label for="rtdDir" class="form-label fw-semibold small" data-i18n="powercalc.adcLblDir">Direção</label>
+                            <select id="rtdDir" class="form-select">
+                                <option value="t2r" selected data-i18n="powercalc.rtdT2R">Temperatura → Resistência</option>
+                                <option value="r2t" data-i18n="powercalc.rtdR2T">Resistência → Temperatura</option>
+                            </select>
+                        </div>
+                        <div class="col-sm-4">
+                            <label id="rtdInputLbl" for="rtdInput" class="form-label fw-semibold small" data-i18n="powercalc.rtdLblTemp">Temperatura (°C)</label>
+                            <input type="text" inputmode="decimal" id="rtdInput" class="form-control" value="100">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="calc-result-card">
+                        <div class="text-uppercase small fw-bold text-secondary mb-1" data-i18n="powercalc.rtdResLbl">Resultado</div>
+                        <div id="rtdMainOut" class="calc-result-primary mb-3">138,51 Ω</div>
+                        <div class="calc-metric-row">
+                            <span class="text-secondary" data-i18n="powercalc.rtdFahrLbl">Equivalente em Fahrenheit</span>
+                            <strong id="rtdAuxOut">212 °F</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <!-- Footer -->
@@ -581,5 +2337,9 @@
     <script src="/i18n.js"></script>
     <script src="/script.js"></script>
     <script src="/powercalc.js"></script>
+    <script src="/powercalc-cctv.js"></script>
+    <script src="/powercalc-electronics.js"></script>
+    <script src="/powercalc-electronics-adv.js"></script>
+    <script src="/powercalc-converters.js"></script>
 </body>
 </html>
